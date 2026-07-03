@@ -15,6 +15,9 @@ interface Env {
   ALLOWED_ORIGINS: string;
   // Optional: override the model and the headers OpenRouter uses for analytics.
   OPENROUTER_MODEL?: string;
+  // Optional paid model, tried only if every free model is rate-limited. Set it
+  // to make the chat reliable when OpenRouter's free tier is saturated.
+  OPENROUTER_FALLBACK_MODEL?: string;
   SITE_URL?: string;
   SITE_TITLE?: string;
   RATE_LIMIT: KVNamespace;
@@ -59,6 +62,47 @@ function resolveModels(env: Env): string[] {
 // OpenRouter request field: a single model, or a fallback array.
 export function modelBody(models: string[]): Record<string, unknown> {
   return models.length > 1 ? { models } : { model: models[0] };
+}
+
+// Free OpenRouter models routinely return a short-lived 429. Retry within the
+// request only when the provider's retry hint is at most this many seconds;
+// longer waits fail fast (and fall back to a paid model if configured).
+const MAX_TRANSIENT_RETRY_SECONDS = 5;
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+// Best-effort extraction of OpenRouter's retry-after hint (seconds) from a 429
+// error body (the number is nested under error.metadata).
+function parseRetryAfterSeconds(body: string): number | undefined {
+  try {
+    const parsed = JSON.parse(body) as {
+      error?: { metadata?: Record<string, unknown> };
+    };
+    const meta = parsed.error?.metadata ?? {};
+    const value = meta.retry_after_seconds ?? meta.retry_after_seconds_raw;
+    return typeof value === "number" ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Carries the upstream HTTP status so the handler can distinguish an
+// all-free-models-rate-limited case (retryable) from a hard failure.
+class UpstreamError extends Error {
+  status: number;
+  retryAfterSeconds?: number;
+  rateLimited: boolean;
+  constructor(
+    message: string,
+    opts: { status: number; retryAfterSeconds?: number; rateLimited?: boolean },
+  ) {
+    super(message);
+    this.name = "UpstreamError";
+    this.status = opts.status;
+    this.retryAfterSeconds = opts.retryAfterSeconds;
+    this.rateLimited = opts.rateLimited ?? false;
+  }
 }
 
 const RATE_LIMIT_REQUESTS = 20;
@@ -122,21 +166,12 @@ function validateMessages(messages: unknown): messages is ChatMessage[] {
   });
 }
 
-async function streamLLMResponse(
+// Ask OpenRouter for a single (streaming) completion with the given models.
+function callOpenRouter(
   env: Env,
-  messages: ChatMessage[],
-  contextBlock: string,
-  langInstruction: string,
+  openAiMessages: unknown[],
   models: string[],
 ): Promise<Response> {
-  const systemWithContext = `${SYSTEM_PROMPT}\n\n---\n\nCONTEXT (excerpts retrieved for this turn):\n\n${contextBlock}\n\n---\n\nLANGUAGE FOR THIS REPLY: ${langInstruction}`;
-
-  // OpenRouter is OpenAI-compatible: the system prompt is the first message.
-  const openAiMessages = [
-    { role: "system", content: systemWithContext },
-    ...messages,
-  ];
-
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${env.OPENROUTER_API_KEY}`,
@@ -145,7 +180,7 @@ async function streamLLMResponse(
   if (env.SITE_URL) headers["HTTP-Referer"] = env.SITE_URL;
   if (env.SITE_TITLE) headers["X-Title"] = env.SITE_TITLE;
 
-  const upstream = await fetch(OPENROUTER_ENDPOINT, {
+  return fetch(OPENROUTER_ENDPOINT, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -155,17 +190,24 @@ async function streamLLMResponse(
       stream: true,
     }),
   });
+}
 
-  if (!upstream.ok || !upstream.body) {
-    const errBody = await upstream.text();
-    throw new Error(`OpenRouter upstream ${upstream.status}: ${errBody}`);
-  }
+async function toUpstreamError(upstream: Response): Promise<UpstreamError> {
+  const status = upstream.status;
+  const body = await upstream.text();
+  return new UpstreamError(`OpenRouter upstream ${status}: ${body}`, {
+    status,
+    retryAfterSeconds: parseRetryAfterSeconds(body),
+    rateLimited: status === 429,
+  });
+}
 
-  // Translate OpenRouter's OpenAI-style SSE deltas into the simple
-  // `data: {"type":"text","text":"..."}` events the frontend consumes.
+// Translate OpenRouter's OpenAI-style SSE deltas into the simple
+// `data: {"type":"text","text":"..."}` events the frontend consumes.
+function buildSSE(upstream: Response): Response {
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
-  const reader = upstream.body.getReader();
+  const reader = upstream.body!.getReader();
 
   const stream = new ReadableStream({
     async start(controller) {
@@ -228,6 +270,53 @@ async function streamLLMResponse(
   });
 }
 
+async function streamLLMResponse(
+  env: Env,
+  messages: ChatMessage[],
+  contextBlock: string,
+  langInstruction: string,
+  models: string[],
+): Promise<Response> {
+  const systemWithContext = `${SYSTEM_PROMPT}\n\n---\n\nCONTEXT (excerpts retrieved for this turn):\n\n${contextBlock}\n\n---\n\nLANGUAGE FOR THIS REPLY: ${langInstruction}`;
+
+  // OpenRouter is OpenAI-compatible: the system prompt is the first message.
+  const openAiMessages = [
+    { role: "system", content: systemWithContext },
+    ...messages,
+  ];
+
+  // The free models frequently rate-limit (429) all at once. Try the free
+  // batch, retry ONCE if the provider says the wait is short, then fall back to
+  // an optional paid model so the chat still answers when the free tier is
+  // saturated.
+  const fallback = env.OPENROUTER_FALLBACK_MODEL?.trim();
+
+  let upstream = await callOpenRouter(env, openAiMessages, models);
+  if (upstream.ok && upstream.body) return buildSSE(upstream);
+  let err = await toUpstreamError(upstream);
+
+  // Retry the free batch only when the rate-limit is short-lived.
+  if (
+    (err.status === 429 || err.status >= 500) &&
+    err.retryAfterSeconds !== undefined &&
+    err.retryAfterSeconds <= MAX_TRANSIENT_RETRY_SECONDS
+  ) {
+    await sleep(Math.max(err.retryAfterSeconds, 1) * 1000);
+    upstream = await callOpenRouter(env, openAiMessages, models);
+    if (upstream.ok && upstream.body) return buildSSE(upstream);
+    err = await toUpstreamError(upstream);
+  }
+
+  // Last resort: an optional paid model that isn't subject to the free limits.
+  if (fallback) {
+    upstream = await callOpenRouter(env, openAiMessages, [fallback]);
+    if (upstream.ok && upstream.body) return buildSSE(upstream);
+    err = await toUpstreamError(upstream);
+  }
+
+  throw err;
+}
+
 export default {
   async fetch(
     request: Request,
@@ -278,7 +367,11 @@ export default {
       return jsonResponse({ error: "method_not_allowed" }, 405, cors);
     }
 
-    if (origin && !allowOrigin) {
+    // Require a recognised Origin. Browsers always send one on the cross-origin
+    // POST to /chat, so rejecting the null case closes the "no Origin header"
+    // bypass that let non-browser clients (curl/scripts) reach the billable
+    // LLM + embedding calls.
+    if (!allowOrigin) {
       return jsonResponse({ error: "origin_not_allowed" }, 403, cors);
     }
 
@@ -359,6 +452,18 @@ export default {
         headers,
       });
     } catch (err) {
+      // Every free model was rate-limited — a distinct, retryable condition the
+      // frontend surfaces as a friendly "try again shortly" message.
+      if (err instanceof UpstreamError && err.rateLimited) {
+        return jsonResponse(
+          {
+            error: "rate_limited_upstream",
+            retryAfterSeconds: Math.ceil(err.retryAfterSeconds ?? 30),
+          },
+          503,
+          cors,
+        );
+      }
       return jsonResponse(
         { error: "upstream_failure", message: String(err) },
         502,

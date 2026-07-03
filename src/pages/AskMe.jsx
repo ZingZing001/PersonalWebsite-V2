@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Send, Sparkles, Trash2, Info } from "lucide-react";
-import toast from "react-hot-toast";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StarBackground } from "@/components/StarBackground";
@@ -81,9 +80,13 @@ export const AskMe = () => {
         err instanceof ChatError
           ? err.message
           : "Something went wrong reaching the agent. Try again in a moment.";
-      // Keep the user's message on screen (don't wipe the conversation — that
-      // looked like a refresh) and surface the failure as a toast instead.
-      toast.error(message);
+      // Render the failure as a visible assistant message so the user always
+      // sees a response. Keep the user's message on screen (don't wipe the
+      // conversation — that looked like a refresh).
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: message, isError: true },
+      ]);
     } finally {
       setIsStreaming(false);
       setStreamingContent("");
