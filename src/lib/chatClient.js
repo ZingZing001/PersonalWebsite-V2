@@ -28,17 +28,29 @@ export async function streamChat(messages, { onToken, signal } = {}) {
   });
 
   if (!res.ok) {
-    let detail = "";
+    let body = {};
     try {
-      const body = await res.json();
-      detail = body.error ?? "";
+      body = await res.json();
     } catch {
-      /* ignore */
+      /* ignore non-JSON error bodies */
     }
+    const detail = body.error ?? "";
+
+    // Per-IP limit from our own worker.
     if (res.status === 429) {
       throw new ChatError(
         "You're sending messages a bit too quickly — give it a minute.",
         "rate_limited",
+      );
+    }
+    // Every upstream free model is rate-limited right now.
+    if (res.status === 503 && detail === "rate_limited_upstream") {
+      const secs = Math.round(body.retryAfterSeconds ?? 0);
+      throw new ChatError(
+        `The AI is busy right now — the free models are rate-limited. Please try again${
+          secs ? ` in about ${secs}s` : " in a few seconds"
+        }.`,
+        "rate_limited_upstream",
       );
     }
     throw new ChatError(

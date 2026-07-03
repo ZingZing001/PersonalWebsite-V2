@@ -1,9 +1,33 @@
 import ReactMarkdown from "react-markdown";
-import { Bot, User } from "lucide-react";
+import { Bot, User, AlertTriangle } from "lucide-react";
 import pfp from "@/assets/Profile_Pic.jpg";
 
-export const ChatMessage = ({ role, content, isStreaming = false }) => {
+export const ChatMessage = ({
+  role,
+  content,
+  isStreaming = false,
+  isError = false,
+}) => {
   const isUser = role === "user";
+
+  // Failure notice rendered inline in the transcript (a toast alone was
+  // invisible and easy to miss). Plain text — the content is our own copy.
+  if (isError) {
+    return (
+      <div className="flex gap-3 flex-row animate-fade-in">
+        <div className="flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-red-500/10 border border-red-500/40 flex items-center justify-center">
+            <AlertTriangle className="w-5 h-5 text-red-500" />
+          </div>
+        </div>
+        <div className="max-w-[85%] md:max-w-[75%] rounded-2xl rounded-tl-sm px-4 py-3 text-left bg-red-500/10 border-2 border-red-500/30 text-foreground">
+          <p className="whitespace-pre-wrap leading-relaxed text-sm md:text-base">
+            {content}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
