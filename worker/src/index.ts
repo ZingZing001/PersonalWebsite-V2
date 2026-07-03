@@ -6,6 +6,7 @@ import {
   embedQuery,
   formatContext,
   topK,
+  type Chunk,
   type KnowledgeBase,
 } from "./rag";
 
@@ -47,6 +48,16 @@ const DEFAULT_MODELS = [
   "qwen/qwen3-next-80b-a3b-instruct:free",
   "openai/gpt-oss-120b:free",
   "meta-llama/llama-3.3-70b-instruct:free",
+];
+
+// A second, provider-diverse batch of capable free instruct models, tried when
+// the primary batch is rate-limited. Different providers (Google / NVIDIA /
+// Nous) mean separate upstream rate-limit pools, so this frequently succeeds
+// when the primary 429s. (OpenRouter caps models[] at 3 per request.)
+const SECONDARY_MODELS = [
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3-super-120b-a12b:free",
+  "nousresearch/hermes-3-llama-3.1-405b:free",
 ];
 
 // Resolve the model list from config (comma-separated OPENROUTER_MODEL) or the
@@ -285,36 +296,36 @@ async function streamLLMResponse(
     ...messages,
   ];
 
-  // The free models frequently rate-limit (429) all at once. Try the free
-  // batch, retry ONCE if the provider says the wait is short, then fall back to
-  // an optional paid model so the chat still answers when the free tier is
-  // saturated.
+  // Free models frequently rate-limit (429) all at once. Try the primary free
+  // batch, then a provider-diverse secondary free batch (separate rate-limit
+  // pools, so it often succeeds when the primary 429s), then an optional paid
+  // model as a last resort. One short retry is allowed on the primary batch.
   const fallback = env.OPENROUTER_FALLBACK_MODEL?.trim();
+  const batches: string[][] = [models, SECONDARY_MODELS];
+  if (fallback) batches.push([fallback]);
 
-  let upstream = await callOpenRouter(env, openAiMessages, models);
-  if (upstream.ok && upstream.body) return buildSSE(upstream);
-  let err = await toUpstreamError(upstream);
-
-  // Retry the free batch only when the rate-limit is short-lived.
-  if (
-    (err.status === 429 || err.status >= 500) &&
-    err.retryAfterSeconds !== undefined &&
-    err.retryAfterSeconds <= MAX_TRANSIENT_RETRY_SECONDS
-  ) {
-    await sleep(Math.max(err.retryAfterSeconds, 1) * 1000);
-    upstream = await callOpenRouter(env, openAiMessages, models);
+  let err: UpstreamError | undefined;
+  for (let i = 0; i < batches.length; i++) {
+    let upstream = await callOpenRouter(env, openAiMessages, batches[i]);
     if (upstream.ok && upstream.body) return buildSSE(upstream);
     err = await toUpstreamError(upstream);
+
+    // A short-lived 429 on the first batch is worth one quick retry before
+    // moving on to the next (different-provider) batch.
+    if (
+      i === 0 &&
+      (err.status === 429 || err.status >= 500) &&
+      err.retryAfterSeconds !== undefined &&
+      err.retryAfterSeconds <= MAX_TRANSIENT_RETRY_SECONDS
+    ) {
+      await sleep(Math.max(err.retryAfterSeconds, 1) * 1000);
+      upstream = await callOpenRouter(env, openAiMessages, batches[i]);
+      if (upstream.ok && upstream.body) return buildSSE(upstream);
+      err = await toUpstreamError(upstream);
+    }
   }
 
-  // Last resort: an optional paid model that isn't subject to the free limits.
-  if (fallback) {
-    upstream = await callOpenRouter(env, openAiMessages, [fallback]);
-    if (upstream.ok && upstream.body) return buildSSE(upstream);
-    err = await toUpstreamError(upstream);
-  }
-
-  throw err;
+  throw err ?? new UpstreamError("OpenRouter unavailable", { status: 502 });
 }
 
 export default {
@@ -407,12 +418,23 @@ export default {
     }
 
     try {
-      const queryEmbedding = await embedQuery(
-        lastUser.content,
-        KB.model,
-        env.VOYAGE_API_KEY,
-      );
-      const chunks = topK(queryEmbedding, KB, 3);
+      // RAG retrieval is best-effort: if the embeddings provider (Voyage) is
+      // rate-limited or down, still answer — just without retrieved context —
+      // rather than failing the whole chat.
+      let chunks: Chunk[] = [];
+      try {
+        const queryEmbedding = await embedQuery(
+          lastUser.content,
+          KB.model,
+          env.VOYAGE_API_KEY,
+        );
+        chunks = topK(queryEmbedding, KB, 3);
+      } catch (ragErr) {
+        console.error(
+          "RAG retrieval failed; answering without context:",
+          ragErr,
+        );
+      }
       const contextBlock = formatContext(chunks);
 
       const models = resolveModels(env);
