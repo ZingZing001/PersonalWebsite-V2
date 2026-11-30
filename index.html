@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NZ">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/PersonalWebsite-V2/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Johnson's Portfolio</title>
+    <title>Johnson Zhang · Software Engineer</title>
+    <meta name="description" content="Johnson (Runjia) Zhang: Graduate Software Engineer at EROAD and final-year Software Engineering student at the University of Auckland. Work log, projects, writing and an AI you can ask about him." />
+    <meta property="og:title" content="Johnson Zhang · Software Engineer" />
+    <meta property="og:description" content="Work log, projects, writing and an AI you can ask about him." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#e6ece8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1315" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved theme (or the system theme) before first paint. -->
+    <script>
+      (function () {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <!--
       Restores the real path after a GitHub Pages SPA redirect from 404.html
       (https://github.com/rafgraph/spa-github-pages). Must run before the app.

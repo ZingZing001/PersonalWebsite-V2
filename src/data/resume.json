@@ -1,12 +1,12 @@
 {
   "basics": {
     "name": "Runjia Zhang",
-    "headline": "Graduate Software Engineer @ EROAD | Product Owner @ AUSS | Penultimate-Year SWE Student",
+    "headline": "Graduate Software Engineer @ EROAD · Final-Year Software Engineering Student",
     "email": "runjiazhang.nz@gmail.com",
     "location": "Auckland, New Zealand",
     "website": {
       "url": "https://zingzing001.github.io/PersonalWebsite-V2/",
-      "label": "Personal Portfolio"
+      "label": "Portfolio"
     },
     "customFields": []
   },
@@ -15,7 +15,10 @@
     "icon": "",
     "columns": 1,
     "hidden": false,
-    "content": "<p><strong>Penultimate-year Software Engineering student</strong> at the <strong>University of Auckland</strong>, currently working part-time as a <strong>Graduate Software Engineer at EROAD</strong> and serving as <strong>Product Owner</strong> on a full-stack platform for AUSS — the largest sports club at UoA. Hands-on experience building <strong>AI agents</strong> with Microsoft Copilot Studio and custom <strong>MCP (Model Context Protocol)</strong> integrations, designing <strong>cloud-native pipelines</strong> on AWS (S3, Lambda) with Kubernetes-ready deployments, and automating <strong>production-critical workflows</strong> with Power Automate and Snowflake. Comfortable across the stack — <strong>React/TypeScript</strong>, <strong>Node.js/Express</strong>, <strong>Prisma + PostgreSQL</strong>, <strong>real-time telemetry (MQTT + Socket.io)</strong>, and <strong>embedded firmware (ESP32)</strong>. Strong in <strong>Agile delivery</strong>, <strong>Requirements Engineering</strong>, and turning ambiguous business problems into reliable, shipped software.</p>"
+    "showHeading": true,
+    "keepTogether": false,
+    "startOnNewPage": false,
+    "content": "<p>Final-year Software Engineering student at the University of Auckland and part-time <strong>Graduate Software Engineer at EROAD</strong>. Delivered the API endpoint that receives in-vehicle telemetry for EROAD's <strong>crash-detection</strong> project, from data contract through production rollout to all Asia-Pacific customers, with 99.9% line coverage. Starts from the architecture, then uses <strong>AI tooling</strong> (MCP servers and agents) to move faster without cutting corners. Works like a <strong>forward-deployed engineer</strong>: close to customers and their data, fixing problems at the root, and leading delivery as Product Owner of a student team building a platform for the University of Auckland Strength Society.</p>"
   },
   "sections": {
     "profiles": {
@@ -23,44 +26,47 @@
       "icon": "",
       "columns": 3,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "yoa0cq96sz5nsazs4vm2ua2j",
+          "id": "2cd127ce-f4e2-4d05-bc6a-02febbb0faf1",
           "hidden": false,
-          "icon": "github",
+          "icon": "github-logo",
           "iconColor": "",
-          "network": "Github",
+          "network": "GitHub",
           "username": "ZingZing001",
           "website": {
             "url": "https://github.com/ZingZing001",
-            "label": "",
-            "inlineLink": false
+            "label": "github.com/ZingZing001",
+            "inlineLink": true
           }
         },
         {
-          "id": "ifbeoimujx7wu382aqf3i1hz",
+          "id": "55038666-347f-44ac-bc44-83fa47af4124",
           "hidden": false,
-          "icon": "linkedin",
+          "icon": "linkedin-logo",
           "iconColor": "",
           "network": "LinkedIn",
           "username": "runjiazhangnz",
           "website": {
             "url": "https://www.linkedin.com/in/runjiazhangnz/",
-            "label": "",
-            "inlineLink": false
+            "label": "linkedin.com/in/runjiazhangnz",
+            "inlineLink": true
           }
         },
         {
-          "id": "f26nmczy3vyujjmxq7uap1l7",
+          "id": "40b6c7ad-f86d-4c43-b310-943ce2ad2c1e",
           "hidden": false,
-          "icon": "googlescholar",
+          "icon": "graduation-cap",
           "iconColor": "",
-          "network": "University Of Auckland",
+          "network": "University of Auckland",
           "username": "rzha972",
           "website": {
             "url": "https://profiles.auckland.ac.nz/rzha972",
-            "label": "",
-            "inlineLink": false
+            "label": "profiles.auckland.ac.nz/rzha972",
+            "inlineLink": true
           }
         }
       ]
@@ -70,123 +76,140 @@
       "icon": "",
       "columns": 1,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "eroad-grad-swe-2025-001",
+          "id": "abc9e324-7ebe-41bd-a03e-9b4116f08b04",
           "hidden": false,
           "company": "EROAD",
-          "position": "Graduate Software Engineer (Part-Time)",
+          "position": "Software Engineering Intern (AI & Business)",
           "location": "Auckland, New Zealand",
-          "period": "2025 Nov - Present",
+          "period": "Nov 2025 – Feb 2026",
+          "dates": {
+            "start": "2025-11",
+            "end": "2026-02",
+            "present": false
+          },
           "website": {
-            "url": "https://www.eroad.com/",
-            "label": "Company Website",
+            "url": "",
+            "label": "",
             "inlineLink": true
           },
-          "description": "<ul><li><p><strong>Fuel Data Translation Pipeline (AI + MCP)</strong>: Designed and built an AI-driven data translation pipeline integrating <strong>Microsoft Copilot Studio</strong> with EROAD's fuel transaction API via two custom <strong>Model Context Protocol (MCP) servers</strong>. The AI generates, deploys, and validates a JavaScript translation script once; the converter then runs deterministically with no further AI calls — making it fast, cheap, and auditable. Architected for <strong>AWS</strong> deployment using <strong>S3</strong> for artifact storage and <strong>Lambda</strong> for serverless execution, with <strong>Kubernetes-ready containerisation</strong> for production scaling. Stack: Node.js, Docker, Tailscale Funnel, MCP Streamable HTTP, AWS (S3, Lambda), Kubernetes.</p></li><li><p><strong>AI Agent Development (Microsoft Copilot Studio)</strong>: Designed, scoped, and shipped three internal AI agents — <strong>Enterprise System Agent</strong>, <strong>Email Manager Agent</strong>, and <strong>Employee Travel Agent</strong> — following a full engineering lifecycle (Requirements → MVP → Feedback Loop → MLP). Applied <strong>Requirements Engineering</strong> to scope agent capabilities with stakeholders across multiple internal departments. Attended industry seminars and conferences on the Microsoft Copilot and AI Agent ecosystem.</p></li><li><p><strong>Billing Automation — P1 Production Incident</strong>: Mobilised on a P1 incident involving corrupted billing data threatening customer integrity. Built an automated remediation architecture using <strong>Power Automate</strong> and <strong>Snowflake SQL</strong>: intelligent SQL scanning across <strong>Assets, Contracts, and Subscriptions</strong> to detect failure patterns, context-aware triage logic, and closed-loop error logging back to Snowflake for full auditability. Gained real-world perspective on how architectural decisions impact business operations and customer trust.</p></li></ul><p></p>",
+          "description": "<p data-resume-whitespace=\"preserve\"><strong>Data Squad (Nov 2025 - Feb 2026)</strong></p><ul><li><p data-resume-whitespace=\"preserve\"><strong>Owned ~12 data-quality projects</strong> across Salesforce (CRM) and Dynamics 365 (ERP): orders stuck in pending, failed renewals, asset-status mismatches, assets linked to the wrong customer, and billing records creating unintended recurring credits. Wrote the technical designs and automated asset-lifecycle sync, order-status updates driven by dispatch confirmation, and a monitor checking orders sync from CRM to ERP.</p></li><li><p data-resume-whitespace=\"preserve\"><strong>Built an AI order-monitoring agent</strong> that reads Snowflake through MCP (Model Context Protocol), flags delayed dispatches after configurable thresholds, raises Microsoft Teams alerts and tickets automatically, and answers questions through a chat interface. Also owned the workflow-orchestration architecture design.</p></li></ul>",
           "roles": [
             {
-              "id": "019e3ac4-8e8e-727c-a77b-f30a8f127e7e",
-              "position": "Software Engineering Intern",
-              "period": "2025 Nov - 2026 Feb",
-              "description": "<ul><li><p><strong>AI Agent Development (Microsoft Copilot Studio)</strong>: Designed, scoped, and shipped three internal AI agents — <strong>Enterprise System Agent</strong>, <strong>Email Manager Agent</strong>, and <strong>Employee Travel Agent</strong> — following a full engineering lifecycle (Requirements → MVP → Feedback Loop → MLP). Applied <strong>Requirements Engineering</strong> to scope agent capabilities with stakeholders across multiple internal departments. Attended industry seminars and conferences on the Microsoft Copilot and AI Agent ecosystem.</p></li><li><p><strong>Billing Automation — P1 Production Incident</strong>: Mobilised on a P1 incident involving corrupted billing data threatening customer integrity. Built an automated remediation architecture using <strong>Power Automate</strong> and <strong>Snowflake SQL</strong>: intelligent SQL scanning across <strong>Assets, Contracts, and Subscriptions</strong> to detect failure patterns, context-aware triage logic, and closed-loop error logging back to Snowflake for full auditability. Gained real-world perspective on how architectural decisions impact business operations and customer trust.</p></li></ul><p></p>"
-            },
-            {
-              "id": "019e3ac5-6db5-7508-a6a4-78e68e92b553",
+              "id": "01a22a9b-054c-775b-9273-5520d4a5c6be",
               "position": "Graduate Software Engineer",
-              "period": "Present",
-              "description": "<ul><li><p><strong>Fuel Data Translation Pipeline (AI + MCP)</strong>: Designed and built an AI-driven data translation pipeline integrating <strong>Microsoft Copilot Studio</strong> with EROAD's fuel transaction API via two custom <strong>Model Context Protocol (MCP) servers</strong>. The AI generates, deploys, and validates a JavaScript translation script once; the converter then runs deterministically with no further AI calls — making it fast, cheap, and auditable. Architected for <strong>AWS</strong> deployment using <strong>S3</strong> for artifact storage and <strong>Lambda</strong> for serverless execution, with <strong>Kubernetes-ready containerisation</strong> for production scaling. Stack: Node.js, Docker, Tailscale Funnel, MCP Streamable HTTP, AWS (S3, Lambda), Kubernetes.</p></li></ul><p></p>"
+              "period": "Feb 2026 – Present",
+              "dates": {
+                "start": "2026-02",
+                "end": null,
+                "present": true
+              },
+              "description": "<p data-resume-whitespace=\"preserve\"><strong>MyEroad Team - Crash detection (Sep 2026 – present)</strong></p><ul><li><p data-resume-whitespace=\"preserve\"><strong>Designed and delivered, end to end, the API endpoint that receives in-vehicle device telemetry for EROAD's crash-detection project:</strong> agreed the protobuf data contract with the firmware team, built a Java endpoint accepting protobuf and JSON, and wrote the PostgreSQL migrations and storage layer.</p></li><li><p data-resume-whitespace=\"preserve\"><strong>Rolled the feature out to production for all Asia-Pacific customers</strong> through development, testing and pre-production behind a per-customer feature toggle, with load-balancer routing configured as infrastructure-as-code.</p></li><li><p data-resume-whitespace=\"preserve\"><strong>Raised API test coverage to 99.9% of lines</strong> and added automated API tests for QA. Extended the endpoint to accept compressed request bodies and higher-precision GPS coordinates, and tightened input validation once the firmware team confirmed the expected ranges.</p></li><li><p data-resume-whitespace=\"preserve\"><strong>Load-tested and right-sized the service for performance and cost:</strong> ran spike tests, benchmarked six EC2 and RDS instance families, then moved the application to compute-optimised servers with CPU-based autoscaling and the database to cost-efficient ARM (Graviton) instances with upgraded storage.</p></li><li><p data-resume-whitespace=\"preserve\"><strong>Upgraded the database engine to PostgreSQL 14.22</strong> and added CloudWatch availability alarms.</p></li></ul><p data-resume-whitespace=\"preserve\"><strong>Tax Team (Feb – Sep 2026)</strong></p><ul><li><p data-resume-whitespace=\"preserve\"><strong>Built a weekly reconciliation export for road-tax (RUC) direct debits:</strong> traced the existing reporting flow end to end, wrote safe, re-runnable migration and validation scripts for each environment, and aligned direct-debit dates with the government processing schedule.</p></li></ul>"
             }
           ]
         },
         {
-          "id": "auss-po-2026-001",
+          "id": "d82fdf68-4e93-4f8c-8ae0-6a8c3e6505af",
           "hidden": false,
           "company": "Auckland University Strength Society (AUSS)",
-          "position": "Product Owner & Project Manager & Admin Secretary",
+          "position": "Product Owner & Project Manager",
           "location": "Auckland, New Zealand",
-          "period": "February 2026 - Present",
+          "period": "Feb 2026 – Present",
+          "dates": {
+            "start": "2026-02",
+            "end": null,
+            "present": true
+          },
           "website": {
             "url": "",
-            "label": "Jira Board",
-            "inlineLink": false
-          },
-          "description": "<ul><li><p><strong>Product ownership</strong>: Leading a team of UoA student developers building a custom <strong>full-stack web platform</strong> for <strong>AUSS — the largest sports club at the University of Auckland</strong>. Defined product vision, prioritised the backlog in <strong>Jira</strong>, and own end-to-end delivery from requirements to release.</p></li><li><p><strong>Shipped features</strong>: User authentication with <strong>email verification</strong>, <strong>role-based access control</strong> (User / Admin), event management with <strong>RSVPs and capacity controls</strong>, executive team profiles, FAQ system, sponsor management with display ordering, and a media library.</p></li><li><p><strong>Stack</strong>: <strong>React + Vite</strong> (frontend), <strong>Node.js + Express</strong> (backend), <strong>Prisma ORM</strong> + <strong>PostgreSQL</strong>, <strong>Docker</strong> for local dev environments.</p></li><li><p><strong>Delivery</strong>: Run sprint planning, code reviews, and stakeholder communication with the AUSS executive committee; iterate features based on real club operational needs.</p></li></ul>",
-          "roles": []
-        },
-        {
-          "id": "tqv0olt1hre8ypd7coxg1dhx",
-          "hidden": false,
-          "company": "University Of Auckland",
-          "position": "Graduate Teaching Assistant",
-          "location": "Newmarket, Auckland",
-          "period": "December 2024 - Present",
-          "website": {
-            "url": "https://profiles.auckland.ac.nz/rzha972",
-            "label": "GTA Profile",
+            "label": "",
             "inlineLink": true
           },
-          "description": "<p><span style=\"color: rgba(0, 0, 0, 0.9);\">As a Teaching Assistant for ENGGEN 299: Workshop Practice at the University of Auckland, I facilitated hands-on learning experiences for second-year Bachelor of Engineering (Honours) students. This compulsory course introduces students to workshop safety and the use of various fabrication tools, such as laser cutters, 3D printers, soldering equipment, and machine shop tools, enabling them to create physical objects and mechanisms from diverse materials.</span></p>",
+          "description": "<p>Lead product delivery as Product Owner of a five-person student development team (product owner, tech lead and three full-stack developers) building a platform for AUSS, the University of Auckland&#39;s largest sports club serving 500+ members. Define the product vision, prioritise the Jira backlog, and drive delivery from requirements through release.</p>\n<ul>\n<li>Delivered the platform to production across six sprints; currently running alpha testing with the club executive.</li>\n<li>Shipped platform capabilities including email-verified authentication and User/Admin role-based access control; event management with RSVPs and capacity controls; executive profiles; FAQ and media-library systems; and sponsor management with display ordering.</li>\n<li>Run sprint planning, code reviews and stakeholder communication with the AUSS executive committee, prioritising features against real club operational needs.</li>\n<li>Stack: React + Vite, Node.js + Express, Prisma ORM, PostgreSQL, Docker for reproducible local development environments.</li>\n</ul>",
           "roles": []
         },
         {
-          "id": "b97havdyg4azk0zvzsm09pox",
+          "id": "ad0e6a6d-e771-4773-80e8-d20cabd12eb1",
           "hidden": false,
-          "company": "Iking Tech China",
+          "company": "University of Auckland",
+          "position": "Step III Graduate Teaching Assistant — ENGGEN 299 Workshop Practice",
+          "location": "Newmarket, Auckland",
+          "period": "Dec 2024 – Present",
+          "dates": {
+            "start": "2024-12",
+            "end": null,
+            "present": true
+          },
+          "website": {
+            "url": "https://profiles.auckland.ac.nz/rzha972",
+            "label": "Staff profile",
+            "inlineLink": true
+          },
+          "description": "<ul>\n<li>Facilitate hands-on workshop practice labs for ENGGEN 299, a compulsory course taken by the full second-year Bachelor of Engineering (Honours) cohort of 800+ students, supervising safe operation of laser cutters, 3D printers, soldering equipment and machine-shop tools.</li>\n<li>Coach students through fabricating physical mechanisms from multiple materials, giving one-to-one technical feedback and assessing practical competency.</li>\n<li>Operate MIG welding equipment, centre lathes and vertical milling machines to workshop safety standards, and supervise students' use of them.</li>\n<li>Enforce workshop safety procedures and escalate equipment or hazard issues to lab technicians, keeping sessions running to schedule.</li>\n</ul>",
+          "roles": []
+        },
+        {
+          "id": "ad6b2b38-86b4-402e-a142-c7c13f2be990",
+          "hidden": false,
+          "company": "Iking Tech",
           "position": "Software Engineering Intern",
           "location": "Shaanxi, China",
-          "period": "Nov 2024 - Dec 2024",
+          "period": "Nov 2024 – Dec 2024",
+          "dates": {
+            "start": "2024-11",
+            "end": "2024-12",
+            "present": false
+          },
           "website": {
             "url": "https://www.ikingtech.com/",
-            "label": "",
-            "inlineLink": false
+            "label": "ikingtech.com",
+            "inlineLink": true
           },
-          "description": "<ul><li><p><strong>JavaScript Development</strong>: Dedicated <strong>50+ hours</strong> to learning <strong>JavaScript</strong>, focusing on <strong>DOM manipulation</strong> and <strong>web application development</strong>. Built a <strong>simplified e-commerce web application</strong> using <strong>vanilla JavaScript, HTML, and CSS</strong>, applying <strong>OOP principles</strong> and UI/UX best practices.<br>🔗 <a target=\"_new\" rel=\"noopener\" href=\"https://github.com/ZingZing001/javascript-amazon-project\">GitHub: JavaScript Amazon Project</a></p></li><li><p><strong>Application Development</strong>: Designed and built a <strong>cross-platform watermark removal tool</strong> for <strong>PDFs, images, and Word documents</strong>, addressing an internal organisational need. Integrated <strong>PyQt5, PyMuPDF, and python-docx</strong> for <strong>batch processing</strong>, fast/deep removal modes, and customisable settings.<br>🔗 <a target=\"_new\" rel=\"noopener\" href=\"https://github.com/ZingZing001/WaterMarkRemovalTool\">GitHub: Watermark Removal Tool</a></p></li><li><p><strong>Agile Development Training</strong>: Completed <strong>85+ hours</strong> of <strong>Agile methodology training</strong>, including daily stand-ups and mentor-led lessons. Gained hands-on experience in <strong>strict Agile workflows</strong>, project timelines, team collaboration, and best practices for high-quality software delivery.</p></li></ul>",
+          "description": "<ul>\n<li>Designed and built a cross-platform watermark removal tool for PDFs, images and Word documents, replacing a manual internal process. Implemented batch processing, fast and deep removal modes (HSV layer + RGB mask), and configurable settings using PyQt5, PyMuPDF and python-docx.</li>\n<li>Built a simplified e-commerce web application in vanilla JavaScript, HTML and CSS, applying OOP principles, DOM manipulation and UI/UX best practices.</li>\n<li>Completed an 85-hour Agile training programme using daily stand-ups, mentor-led reviews, and timeboxed delivery.</li>\n</ul>",
           "roles": []
         },
         {
-          "id": "icnhv27s2owpuec86yvovbz4",
+          "id": "8bb69a9b-4c18-4df2-b191-1aea7866b3a1",
           "hidden": true,
-          "company": "YumCha Restaurant",
-          "position": "Senior Waiter / Supervisor",
-          "location": "Sylvia Park, Auckland",
-          "period": "2021 - 2022",
-          "website": {
-            "url": "",
-            "label": "",
-            "inlineLink": false
-          },
-          "description": "<p>Supervised daily restaurant operations, trained and mentored junior staff, managed scheduling, and coordinated with the kitchen on orders. Handled customer inquiries and complaints professionally while maintaining high service standards.</p>",
-          "roles": []
-        },
-        {
-          "id": "ob7myeuazq0ihkm7eqy8jk37",
-          "hidden": false,
           "company": "Hulucat",
           "position": "Barista",
-          "location": "Auckland",
-          "period": "2021 - 2024",
+          "location": "Auckland, New Zealand",
+          "period": "2021 – 2024",
+          "dates": {
+            "start": "2021",
+            "end": "2024",
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<p>Prepared and served beverages, coordinated front- and back-of-house communication, and built strong relationships with returning customers. Resolved guest issues quickly to maintain high satisfaction.</p>",
+          "description": "<p>Prepared and served beverages, coordinated front- and back-of-house communication, and resolved guest issues quickly to maintain high customer satisfaction.</p>",
           "roles": []
         },
         {
-          "id": "g8y67fuo0k1aap48yd5v7tgj",
-          "hidden": false,
+          "id": "895904c8-2b1d-453e-842a-08961094fd99",
+          "hidden": true,
           "company": "Private Tutoring",
           "position": "Piano Tutor",
-          "location": "",
-          "period": "2020 - 2021",
+          "location": "Auckland, New Zealand",
+          "period": "2020 – 2021",
+          "dates": {
+            "start": "2020",
+            "end": "2021",
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<p>Delivered individualised piano lessons to students of varying ages and skill levels, building personalised lesson plans and providing constructive feedback to track progress.</p>",
+          "description": "<p>Delivered individualised piano lessons across a range of ages and skill levels, building personalised lesson plans and tracking progress with structured feedback.</p>",
           "roles": []
         }
       ]
@@ -196,36 +219,49 @@
       "icon": "",
       "columns": 1,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "x18xwn7qxnt1n51hz9lulsdr",
+          "id": "5af11638-4a52-4a63-9a25-1fd8b6e92ea4",
           "hidden": false,
           "school": "University of Auckland",
           "degree": "Bachelor of Engineering (Honours)",
           "area": "Software Engineering",
-          "grade": "GPA: 6.75 / 9.0",
+          "grade": "GPA 6.75 / 9.0",
           "location": "Auckland, New Zealand",
-          "period": "2023 - Present",
+          "period": "2023 – 2026",
+          "dates": {
+            "start": "2023",
+            "end": "2026",
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         },
         {
-          "id": "r280pccxvw9qc8fnvh8k2cte",
-          "hidden": false,
+          "id": "7496d394-8ed2-406a-aa8e-6d700c010694",
+          "hidden": true,
           "school": "Botany Downs Secondary College",
-          "degree": "NCEA Level 1, 2 & 3",
+          "degree": "NCEA Levels 1, 2 & 3",
           "area": "Physics, Calculus, Chemistry, Digital Programming",
           "grade": "Excellence Endorsement (all levels)",
           "location": "Auckland, New Zealand",
-          "period": "2017 - 2022",
+          "period": "2017 – 2022",
+          "dates": {
+            "start": "2017",
+            "end": "2022",
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         }
@@ -236,292 +272,275 @@
       "icon": "",
       "columns": 1,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "capstone-evolocity-2026-001",
+          "id": "7c33dc47-073c-4597-aa2e-d408a19371c9",
+          "hidden": false,
+          "name": "MyAUSS — Member Platform for the Auckland University Strength Society",
+          "period": "Feb 2026 – Present",
+          "dates": {
+            "start": "2026-02",
+            "end": null,
+            "present": true
+          },
+          "website": {
+            "url": "https://github.com/ProjectAuss2026/Myauss",
+            "label": "GitHub",
+            "inlineLink": true
+          },
+          "description": "<p>Membership, events and check-in platform for AUSS, live in production; Product Owner.</p><ul><li><p>Members sign up with email verification, pay by card through <strong>Stripe</strong> or upload proof of payment for admin review, and RSVP to capacity-limited activities.</p></li><li><p>Execs check members in by scanning a personal <strong>QR pass</strong>; the attendee list is pre-loaded, so the scanner still gives a verdict without signal.</p></li><li><p>Admin dashboard for members, payment review, activities, merch orders, execs, sponsors and FAQ.</p></li><li><p>Stack: <strong>React 18 + TypeScript, Vite, Tailwind CSS v4, Express, Prisma, PostgreSQL</strong>, Stripe; deployed on Railway with CI, CodeQL and security scanning.</p></li></ul>"
+        },
+        {
+          "id": "949c2c3d-839d-4492-b3c9-277ebc83ac85",
           "hidden": false,
           "name": "EVolocity — Real-Time EV Telemetry Dashboard (Capstone)",
-          "period": "March 2026 - Present",
-          "website": {
-            "url": "https://github.com/ECSECapstone/capstone-project-software-team-22",
-            "label": "GitHub Repository",
-            "inlineLink": false
+          "period": "Mar 2026 – Present",
+          "dates": {
+            "start": "2026-03",
+            "end": null,
+            "present": true
           },
-          "description": "<p>Final-year capstone project (Team 22, 4 members) building a <strong>real-time energy monitoring system</strong> for <strong>EVolocity's electric race vehicle competition</strong>. <strong>ESP32</strong> boards sample ADC at 100 Hz and stream telemetry at 10 Hz over <strong>USB serial</strong> or <strong>MQTT</strong>; a Node.js backend ingests, normalises, and persists readings to <strong>SQLite</strong>, then pushes live data to a <strong>React + TypeScript</strong> dashboard over <strong>Socket.io</strong>. Features include dual-board fleet admin, sustained <strong>power-breach alerts</strong>, per-device config push (team ID, max power), downsampled historical telemetry queries, and an embedded <strong>Aedes MQTT broker</strong> with Last-Will disconnect detection. Stack: <strong>React + Vite + Tailwind v4</strong>, <strong>Node.js + Express + Aedes + Socket.io + better-sqlite3</strong>, <strong>ESP32 firmware (ESP-IDF)</strong> migrated from HTTP to MQTT. Comprehensive <strong>Jest</strong> test suite covering unit, integration, SQL-injection, and input-validation security tests.</p>"
-        },
-        {
-          "id": "ump4k170dy4be1ugjc45fsqw",
-          "hidden": true,
-          "name": "EzShift — Shift & Payroll Management Web App",
-          "period": "February 2025 - Present",
-          "website": {
-            "url": "https://github.com/ZingZing001/EzShift",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<p>Team project with third-year Software Engineering students at the <strong>University of Auckland</strong>. Features <strong>role-based access control</strong> — administrators assign shifts and process payroll, while staff view schedules, submit feedback, and access payroll details. Backed by <strong>MySQL</strong> with a UI/UX inspired by leading SaaS products. Delivered using <strong>Agile</strong> methodology with modular implementation across <strong>HTML, CSS, JavaScript, and JSON</strong>. Next steps: finalising the backend framework and a scalable database schema.</p>"
-        },
-        {
-          "id": "t7zsw3ou2x6pwfiixo2wk3r5",
-          "hidden": false,
-          "name": "Personal Portfolio Website",
-          "period": "February 2025",
-          "website": {
-            "url": "https://zingzing001.github.io/PersonalWebsite-V2/",
-            "label": "Live Site",
-            "inlineLink": false
-          },
-          "description": "<p>Modern, fully responsive personal portfolio built with <strong>HTML, CSS, and JavaScript</strong>. Features a dynamic project showcase, smooth scrolling, and a mobile-friendly hamburger navigation.</p>"
-        },
-        {
-          "id": "zxqo9r04cmwchz4x117f5y72",
-          "hidden": false,
-          "name": "Watermark Removal Tool",
-          "period": "November 2024 - December 2024",
-          "website": {
-            "url": "https://github.com/ZingZing001/WaterMarkRemovalTool",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<p>A user-friendly desktop tool for removing watermarks from <strong>PDF and Word documents</strong>. Offers both fast and deep removal modes using a combination of <strong>HSV layer</strong> and <strong>RGB mask</strong> processing. Built with <strong>Python, PyQt5, PyMuPDF, and python-docx</strong>.</p>"
-        },
-        {
-          "id": "adnaczqnqk2xk6jjs2vkbvwm",
-          "hidden": false,
-          "name": "Guess Who's The Thief",
-          "period": "June 2024 - October 2024",
-          "website": {
-            "url": "https://github.com/ZingZing001/GuessWhosTheThief",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<p>Interactive, AI-driven mystery game where players uncover clues, interrogate suspects, and solve an art-theft case. Combines gameplay logic with <strong>OpenAI-powered dialogue</strong> and voice interaction for an immersive experience.</p>"
-        },
-        {
-          "id": "tnqf0tg8n9ly3qcivk5jyypd",
-          "hidden": true,
-          "name": "Risk Map Game",
-          "period": "May 2024",
-          "website": {
-            "url": "https://github.com/ZingZing001/Project_RiskMap",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<ul><li><p>Used <strong>graph data structures</strong> to model the game map — countries as nodes, borders as edges.</p></li><li><p>Implemented <strong>DFS and BFS</strong> algorithms for shortest-path calculation and border-crossing tax computation.</p></li></ul>"
-        },
-        {
-          "id": "pyhjajsc4ahabpp1ct58pyno",
-          "hidden": false,
-          "name": "Venue Hire System",
-          "period": "March 2024",
-          "website": {
-            "url": "https://github.com/ZingZing001/Project_VenueManager",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<p>A comprehensive venue booking system with add-on services (catering, music). Built around <strong>OOP principles</strong> — inheritance, polymorphism, and encapsulation.</p>"
-        },
-        {
-          "id": "rtdcksu2kwehcb3y4sy7lj7w",
-          "hidden": false,
-          "name": "Odd & Even Hand Game",
-          "period": "July 2024",
-          "website": {
-            "url": "https://github.com/ZingZing001/Project_HandGame",
-            "label": "GitHub Repository",
-            "inlineLink": false
-          },
-          "description": "<p>A human player faces off against an AI opponent (HAL-9000) that learns and predicts the player's behaviour. Combines chance, psychology, and a lightweight learning model.</p>"
-        },
-        {
-          "id": "mjm1l1h3u99s8r4kn79ob6l2",
-          "hidden": false,
-          "name": "Ring Counter (ATmega328P)",
-          "period": "March 2024",
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<ul><li><p>Programmed an <strong>ATmega328P</strong> microcontroller in <strong>C</strong> to implement a binary up-counter and ring counter.</p></li></ul>"
+          "description": "<p>Final-year capstone (Team 22, 4 members) — a real-time energy monitoring system for the EVolocity electric race vehicle competition.</p>\n<ul>\n<li>ESP32 boards sample ADC at 100 Hz and stream telemetry at 10 Hz over USB serial or MQTT; migrated the firmware from HTTP to MQTT to cut connection overhead.</li>\n<li>Node.js backend ingests, normalises and persists readings to SQLite, then pushes live data to a React + TypeScript dashboard over Socket.io.</li>\n<li>Features dual-board fleet admin, sustained power-breach alerting, per-device config push (team ID, max power), downsampled historical telemetry queries, and an embedded Aedes MQTT broker with Last-Will disconnect detection.</li>\n<li>Jest suite covering unit, integration, SQL-injection and input-validation security tests.</li>\n<li>Stack: React + Vite + Tailwind v4, Node.js + Express + Aedes + Socket.io + better-sqlite3, ESP32 (ESP-IDF).</li>\n</ul>"
+        },
+        {
+          "id": "d31ca89c-2758-4d38-9513-d2b978ee2b08",
+          "hidden": false,
+          "name": "Guess Who's The Thief — AI Mystery Game",
+          "period": "Jun 2024 – Oct 2024",
+          "dates": {
+            "start": "2024-06",
+            "end": "2024-10",
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/ZingZing001/GuessWhosTheThief",
+            "label": "GitHub",
+            "inlineLink": true
+          },
+          "description": "<p>Interactive investigation game where players gather clues and interrogate suspects to solve an art theft. Combines deterministic gameplay logic with OpenAI-powered suspect dialogue and voice interaction. Built in Java (Maven).</p>"
+        },
+        {
+          "id": "62f957d2-ef40-4af4-b8c2-39c5358af54e",
+          "hidden": true,
+          "name": "Watermark Removal Tool",
+          "period": "Nov 2024 – Dec 2024",
+          "dates": {
+            "start": "2024-11",
+            "end": "2024-12",
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/ZingZing001/WaterMarkRemovalTool",
+            "label": "GitHub",
+            "inlineLink": true
+          },
+          "description": "<p>Desktop tool for removing watermarks from PDF, image and Word files, with fast and deep removal modes using combined HSV layer and RGB mask processing. Python, PyQt5, PyMuPDF, python-docx.</p>"
+        },
+        {
+          "id": "5d6d36bb-02f0-4325-8d33-02158602a0e4",
+          "hidden": false,
+          "name": "Personal Portfolio V2 & \"Virtual Johnson\" RAG Chatbot",
+          "period": "Feb 2025 – Present",
+          "dates": {
+            "start": "2025-02",
+            "end": null,
+            "present": true
+          },
+          "website": {
+            "url": "https://zingzing001.github.io/PersonalWebsite-V2/",
+            "label": "Live site",
+            "inlineLink": true
+          },
+          "description": "<p>Personal site built with <strong>React 19, Vite, Tailwind CSS v4 and React Router</strong>, deployed to GitHub Pages through GitHub Actions, with a Vitest suite.</p><p>Built Virtual Johnson, a retrieval-augmented chatbot that answers questions about my work in my own voice. An offline script chunks blog posts and CV content into overlapping ~1,200-character segments and embeds them with Voyage AI voyage-3 into 1,024-dimension vectors stored in a JSON knowledge base. A Cloudflare Worker embeds each question, ranks chunks by cosine similarity, retrieves the top 3, and sends the retrieved context and conversation history to an LLM through OpenRouter, streaming responses over Server-Sent Events. Added per-IP rate limiting with Cloudflare KV; chose RAG over fine-tuning so content can be updated by re-indexing, with the stack running on free tiers.</p>"
+        },
+        {
+          "id": "de288398-24da-45bb-87dd-f44642757dd9",
+          "hidden": true,
+          "name": "Venue Hire System",
+          "period": "Mar 2024",
+          "dates": {
+            "start": "2024-03",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/ZingZing001/Project_VenueManager",
+            "label": "GitHub",
+            "inlineLink": true
+          },
+          "description": "<p>Venue booking system with add-on services (catering, music), built around OOP principles — inheritance, polymorphism and encapsulation.</p>"
+        },
+        {
+          "id": "cffdb9d7-c275-45ad-88b8-72f12408b9fe",
+          "hidden": true,
+          "name": "Odd & Even Hand Game",
+          "period": "Jul 2024",
+          "dates": {
+            "start": "2024-07",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/ZingZing001/Project_HandGame",
+            "label": "GitHub",
+            "inlineLink": true
+          },
+          "description": "<p>Human player versus an AI opponent (HAL-9000) that learns and predicts player behaviour using a lightweight learning model.</p>"
+        },
+        {
+          "id": "095a40eb-2590-42a7-b0fa-ad8a2273b0e4",
+          "hidden": true,
+          "name": "Ring Counter (ATmega328P)",
+          "period": "Mar 2024",
+          "dates": {
+            "start": "2024-03",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": true
+          },
+          "description": "<p>Programmed an ATmega328P microcontroller in C to implement a binary up-counter and ring counter.</p>"
         }
       ]
     },
     "skills": {
       "title": "Skills",
       "icon": "",
-      "columns": 3,
+      "columns": 2,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "skill-langs-001",
+          "id": "76d857a1-14ab-4908-8128-ecde8ff82430",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Programming Languages",
-          "proficiency": "Proficient",
-          "level": 4,
+          "name": "Languages & frameworks",
+          "proficiency": "",
+          "level": 0,
           "keywords": [
-            "JavaScript",
-            "TypeScript",
-            "Python",
             "Java",
+            "Kotlin",
+            "TypeScript",
+            "JavaScript",
+            "Python",
             "C",
             "SQL",
-            "HTML",
-            "CSS"
+            "Spring Boot",
+            "Node.js / Express",
+            "React / Vite",
+            "Protocol Buffers",
+            "ESP32 (ESP-IDF)"
           ]
         },
         {
-          "id": "skill-frontend-001",
+          "id": "93f0f5b7-2efe-4f41-9c6a-cf9298911efc",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Frontend",
-          "proficiency": "Production experience",
-          "level": 4,
+          "name": "Cloud & infrastructure",
+          "proficiency": "",
+          "level": 0,
           "keywords": [
-            "React",
-            "Vite",
-            "TypeScript",
-            "Tailwind CSS",
-            "shadcn/ui",
-            "Recharts",
-            "Socket.io client"
+            "AWS (EC2, RDS, Kinesis, NLB, CloudFormation, CloudWatch)",
+            "Docker",
+            "Rundeck",
+            "Concourse CI",
+            "GitHub Actions",
+            "Cloudflare Workers"
           ]
         },
         {
-          "id": "skill-backend-001",
+          "id": "49c52e23-082c-4344-9547-0a784dacecd3",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Backend",
-          "proficiency": "Production experience",
-          "level": 4,
-          "keywords": [
-            "Node.js",
-            "Express",
-            "Prisma ORM",
-            "Socket.io",
-            "MQTT (Aedes)",
-            "REST APIs",
-            "Real-time messaging"
-          ]
-        },
-        {
-          "id": "skill-data-001",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Databases & Data",
-          "proficiency": "Production experience",
-          "level": 3,
+          "name": "Data",
+          "proficiency": "",
+          "level": 0,
           "keywords": [
             "PostgreSQL",
-            "MySQL",
-            "SQLite (better-sqlite3)",
-            "Snowflake SQL",
-            "Relational modelling"
+            "Flyway",
+            "DynamoDB",
+            "Snowflake",
+            "Salesforce",
+            "Dynamics 365",
+            "Prisma ORM",
+            "SQLite"
           ]
         },
         {
-          "id": "skill-cloud-001",
+          "id": "0603566c-a942-4a7a-ad8b-e712cd7a191d",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Cloud & DevOps",
-          "proficiency": "Production experience",
-          "level": 3,
+          "name": "AI / LLM tooling",
+          "proficiency": "",
+          "level": 0,
           "keywords": [
-            "AWS S3",
-            "AWS Lambda",
-            "Docker",
-            "Kubernetes",
-            "Tailscale",
-            "CI/CD"
-          ]
-        },
-        {
-          "id": "skill-ai-001",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "AI & Automation",
-          "proficiency": "Production experience",
-          "level": 3,
-          "keywords": [
+            "Model Context Protocol (MCP) servers",
+            "AI agents",
             "Microsoft Copilot Studio",
-            "Model Context Protocol (MCP)",
-            "Power Automate",
-            "OpenAI API"
+            "RAG / embeddings",
+            "Claude Harness"
           ]
         },
         {
-          "id": "skill-embedded-001",
+          "id": "ba3eb3cd-14c9-43f0-ac27-f163859732ec",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Embedded & IoT",
-          "proficiency": "Hands-on",
-          "level": 3,
+          "name": "Practices",
+          "proficiency": "",
+          "level": 0,
           "keywords": [
-            "ESP32 (ESP-IDF)",
-            "ATmega328P",
-            "MQTT",
-            "Serial / UART",
-            "Real-time telemetry"
-          ]
-        },
-        {
-          "id": "skill-testing-001",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Testing & Quality",
-          "proficiency": "Hands-on",
-          "level": 3,
-          "keywords": [
-            "Jest",
-            "Integration testing",
-            "SQL-injection testing",
-            "Input-validation testing"
-          ]
-        },
-        {
-          "id": "skill-methods-001",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Methodologies & Practices",
-          "proficiency": "Working knowledge",
-          "level": 4,
-          "keywords": [
+            "API contract design",
+            "Test automation (Vitest, Jest)",
+            "Load and spike testing",
+            "Staged rollouts and feature gates",
+            "Observability and alerting",
+            "Technical design documents",
             "Agile / Scrum",
-            "Product Ownership",
-            "Requirements Engineering",
-            "Jira",
-            "OOP",
-            "Code review",
-            "Git / GitHub"
+            "Product ownership",
+            "Requirements engineering",
+            "Code review"
           ]
         }
-      ]
+      ],
+      "keywordLayout": "inline",
+      "layout": "default"
     },
     "languages": {
       "title": "Languages",
       "icon": "",
       "columns": 2,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "np6leiwhhjw7sryh12v5o1ld",
+          "id": "aed010ec-d53b-4b15-8327-fa94e03269e7",
           "hidden": false,
           "language": "English",
-          "fluency": "Proficient",
-          "level": 4
+          "fluency": "Professional / fluent",
+          "level": 5
         },
         {
-          "id": "mh46qn1tdrc98vwurf6tgbg0",
+          "id": "7f6a1f02-822c-4266-ad10-f5af8bf9a65c",
           "hidden": false,
           "language": "Chinese (Mandarin)",
           "fluency": "Native",
@@ -534,118 +553,125 @@
       "icon": "",
       "columns": 1,
       "hidden": true,
-      "items": [
-        {
-          "id": "cu2zaufngec0sh1obm7imvyf",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Surfing",
-          "keywords": []
-        },
-        {
-          "id": "kaxdbfr8bbn0uwivz6jhaqqy",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Taekwon-Do",
-          "keywords": [
-            "Black Belt 2nd Dan"
-          ]
-        },
-        {
-          "id": "ekqrlg5004823j2me0ngpewx",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Piano",
-          "keywords": [
-            "Level 10"
-          ]
-        }
-      ]
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
     },
     "awards": {
       "title": "Awards",
       "icon": "",
       "columns": 2,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "drqq5xczn26rleq2n123p57g",
-          "hidden": false,
-          "title": "Piano Level 10",
-          "awarder": "China Musician Association",
-          "date": "2020",
-          "website": {
-            "url": "https://www.chnmusic.org/",
-            "label": "",
-            "inlineLink": false
-          },
-          "description": ""
-        },
-        {
-          "id": "jiteo58et1qzznp8uou6vdla",
-          "hidden": false,
-          "title": "Black Belt 2nd Dan",
+          "id": "48248fa5-74b0-4bcc-b1ac-466dc6538855",
+          "hidden": true,
+          "title": "Black Belt, 2nd Dan",
           "awarder": "Botany Taekwon-Do",
           "date": "2023",
+          "dates": {
+            "start": "2023",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "https://botanytaekwondo.co.nz/",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         },
         {
-          "id": "rt94fytc4wlz9fp2i05s9bmf",
+          "id": "804f1aa3-b955-4261-9f38-be5ca097edb2",
+          "hidden": true,
+          "title": "Piano Level 10",
+          "awarder": "China Musician Association",
+          "date": "2020",
+          "dates": {
+            "start": "2020",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.chnmusic.org/",
+            "label": "",
+            "inlineLink": true
+          },
+          "description": ""
+        },
+        {
+          "id": "0b397332-6f11-4e84-949e-a85252f7b1ba",
           "hidden": false,
-          "title": "NCEA Level 1, 2 & 3 Excellence Endorsement",
+          "title": "NCEA Levels 1, 2 & 3 Excellence Endorsement",
           "awarder": "NCEA",
           "date": "2022",
+          "dates": {
+            "start": "2022",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         },
         {
-          "id": "fjbiyzygepc95ahhnzavxw4n",
+          "id": "2987f205-4e27-4d35-9fd3-c26991a5ca39",
           "hidden": false,
-          "title": "Lead / Prefect Student Team",
+          "title": "Prefect / Lead Student Team",
           "awarder": "Botany Downs Secondary College",
           "date": "2022",
+          "dates": {
+            "start": "2022",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         },
         {
-          "id": "dhlq6yvc70n2aoeu7w0pkj7j",
+          "id": "eb74cd2b-eea7-4239-99eb-cc9b795dbd03",
+          "hidden": false,
+          "title": "President, ICT (Technology) Committee",
+          "awarder": "Botany Downs Secondary College",
+          "date": "2022",
+          "dates": {
+            "start": "2022",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": true
+          },
+          "description": ""
+        },
+        {
+          "id": "d66cd212-b1ca-4b4a-b1ef-c16e83964266",
           "hidden": false,
           "title": "Peer Support Leader",
           "awarder": "Botany Downs Secondary College",
           "date": "2022",
-          "website": {
-            "url": "",
-            "label": "",
-            "inlineLink": false
+          "dates": {
+            "start": "2022",
+            "end": null,
+            "present": false
           },
-          "description": ""
-        },
-        {
-          "id": "nyi3wo1nwxyy771rpn76hi3q",
-          "hidden": false,
-          "title": "President of ICT (Technology) Committee",
-          "awarder": "Botany Downs Secondary College",
-          "date": "2022",
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
           "description": ""
         }
@@ -656,6 +682,9 @@
       "icon": "",
       "columns": 1,
       "hidden": true,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": []
     },
     "publications": {
@@ -663,6 +692,9 @@
       "icon": "",
       "columns": 1,
       "hidden": true,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": []
     },
     "volunteer": {
@@ -670,45 +702,63 @@
       "icon": "",
       "columns": 1,
       "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
       "items": [
         {
-          "id": "l9gwenj0qdx8re89n3obuyiz",
+          "id": "6dc0eac3-db1a-437a-9bbf-c9c4e8191ba0",
           "hidden": false,
           "organization": "Student Tech Assistant",
-          "location": "Botany Downs Secondary College",
+          "location": "Auckland, New Zealand",
           "period": "2022",
+          "dates": {
+            "start": "2022",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<ul><li><p>Provided technical support to students and faculty, ensuring efficient operation of computer systems and software.</p></li><li><p>Maintained and troubleshot computer labs and IT equipment, resolving hardware and software issues to keep classes running smoothly.</p></li><li><p>Ran training sessions for students on technology tools and software applications.</p></li></ul>"
+          "description": "<p>Provided technical support to students and faculty, maintained and troubleshot computer labs and IT equipment, and ran training sessions on software tools.</p>"
         },
         {
-          "id": "pyt2teoqjqqxzrxmx7ljhiek",
+          "id": "a1dee8d6-2d2e-4ebd-807e-f6ba2c2deead",
           "hidden": false,
           "organization": "Elim Church Christmas Packing Crew",
-          "location": "Elim Church, Dannemora",
-          "period": "December 2020",
+          "location": "Auckland, New Zealand",
+          "period": "Dec 2020",
+          "dates": {
+            "start": "2020-12",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<ul><li><p>Prepared and assembled holiday packages for families in need as part of the Christmas packing crew.</p></li><li><p>Collaborated with volunteers to organise and pack food, toys, and clothing efficiently.</p></li></ul>"
+          "description": "<p>Assembled holiday packages of food, toys and clothing for families in need alongside a team of volunteers.</p>"
         },
         {
-          "id": "d5i520ttiha5n8u2ey2y1is1",
+          "id": "82c44852-2bcb-4877-8fbc-20d609796d2b",
           "hidden": false,
           "organization": "Half Moon Bay Beach Cleanup Crew",
-          "location": "Half Moon Bay Beach",
+          "location": "Auckland, New Zealand",
           "period": "May 2019",
+          "dates": {
+            "start": "2019-05",
+            "end": null,
+            "present": false
+          },
           "website": {
             "url": "",
             "label": "",
-            "inlineLink": false
+            "inlineLink": true
           },
-          "description": "<ul><li><p>Participated in organised beach clean-up events to remove litter and debris, contributing to environmental conservation efforts.</p></li><li><p>Worked with a team of volunteers to cover designated areas and educated community members on maintaining clean beach ecosystems.</p></li></ul>"
+          "description": "<p data-resume-whitespace=\"preserve\">Removed litter and debris from designated beach areas</p>"
         }
       ]
     }

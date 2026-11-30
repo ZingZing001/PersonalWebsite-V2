@@ -1,155 +1,86 @@
-import { cn } from "@/lib/utils"
-import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
-import { ThemeToggle } from "./ThemeToggle"
-import { Link, useLocation, useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
-
-const NavItems = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Blog", href: "#blog" },
-  { name: "Contact", href: "#contact" },
-  { name: "Ask Me", href: "/ask-me", badge: "New" },
+// Section links are real hash routes (/#work), so they work from any page
+// and every section stays deep-linkable.
+const NAV = [
+  { name: "Work", to: "/#work" },
+  { name: "Projects", to: "/#projects" },
+  { name: "Writing", to: "/blog", route: true },
+  { name: "Contact", to: "/#contact" },
+  { name: "Ask Me", to: "/ask-me", route: true },
 ];
 
-
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
 
+  // Close the menu on navigation; scroll to the hash target after route changes.
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+    setOpen(false);
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [pathname, hash]);
 
-  // Handle navigation - smooth scroll on home, navigate first on other pages
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    setIsMobileMenuOpen(false);
-    
-    if (href.startsWith("#")) {
-      if (location.pathname === "/") {
-        // On home page - just scroll to section
-        const element = document.querySelector(href);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      } else {
-        // On other pages - navigate to home first, then scroll
-        navigate("/");
-        setTimeout(() => {
-          const element = document.querySelector(href);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      }
-    }
-  };
+  const linkClass = (active) =>
+    cn(
+      "relative inline-flex h-11 items-center px-3 text-[0.9375rem] font-semibold transition-colors hover:text-primary",
+      active ? "text-foreground after:absolute after:inset-x-3 after:bottom-2 after:h-[2px] after:bg-live" : "text-muted-foreground",
+    );
+
+  const links = NAV.map((item) =>
+    item.route ? (
+      <NavLink key={item.name} to={item.to} className={({ isActive }) => linkClass(isActive || pathname.startsWith(item.to + "/"))}>
+        {item.name}
+      </NavLink>
+    ) : (
+      <Link key={item.name} to={item.to} className={linkClass(false)}>
+        {item.name}
+      </Link>
+    ),
+  );
 
   return (
-    <>
-      {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          className="fixed inset-0 bg-background/90 backdrop-blur-lg z-40 md:hidden animate-fade-in"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          <div className="flex flex-col items-center justify-center min-h-screen space-y-8 text-xl">
-            {NavItems.map((item, key) => (
-              item.href.startsWith("/") ? (
-                <Link
-                  key={key}
-                  to={item.href}
-                  className="text-foreground font-medium hover:text-primary transition-colors duration-300 text-center animate-fade-in tracking-wide inline-flex items-center gap-2"
-                  style={{ animationDelay: `${key * 0.1}s` }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {item.name}
-                  {item.badge && (
-                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              ) : (
-                <a
-                  key={key}
-                  href={item.href}
-                  className="text-foreground font-medium hover:text-primary transition-colors duration-300 text-center animate-fade-in tracking-wide"
-                  style={{ animationDelay: `${key * 0.1}s` }}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                >
-                  {item.name}
-                </a>
-              )
-            ))}
-          </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-card focus:px-3 focus:py-2">
+        Skip to content
+      </a>
+      <nav className="wrap flex h-14 items-center justify-between" aria-label="Main">
+        <Link to="/" className="flex items-center gap-2.5 font-extrabold tracking-tight">
+          <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-[2px] bg-foreground text-[0.8125rem] text-background">
+            JZ
+          </span>
+          <span>Johnson Zhang</span>
+        </Link>
+
+        <div className="hidden items-center md:flex">
+          {links}
+          <span className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
+          <ThemeToggle />
         </div>
-      )}
 
-      <nav className={cn("fixed w-full z-50 transition-all duration-300", 
-      isScrolled ? "py-3 bg-background/80 backdrop-blur-md shadow-xs" : "py-5")}>
-        <div className="container flex items-center justify-between">
-          <Link className="text-xl font-bold text-primary flex items-center relative z-50" to="/">
-            <span className="relative z-10">
-              <span className="text-glow text-foreground">Johnson's </span> Portfolio
-            </span>
-          </Link>
-
-          {/* Nav for desktops */}
-          <div className="hidden md:flex space-x-8 items-center">
-            {NavItems.map((item, key) => (
-              item.href.startsWith("/") ? (
-                <Link
-                  key={key}
-                  to={item.href}
-                  className="text-foreground font-medium hover:text-primary transition-colors duration-300 tracking-wide inline-flex items-center gap-1.5"
-                >
-                  {item.name}
-                  {item.badge && (
-                    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              ) : (
-                <a
-                  key={key}
-                  href={item.href}
-                  className="text-foreground font-medium hover:text-primary transition-colors duration-300 tracking-wide"
-                  onClick={(e) => handleNavClick(e, item.href)}
-                >
-                  {item.name}
-                </a>
-              )
-            ))}
-            <ThemeToggle />
-          </div>
-
-          {/* Nav for mobile - Theme Toggle and Menu Button */}
-          <div className="md:hidden flex items-center gap-2 z-50 relative">
-            <ThemeToggle />
-            <button 
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-foreground"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            > 
-              {isMobileMenuOpen ? <X size = {24}/> : <Menu size={24}/> }
-            </button>
-          </div>
+        <div className="flex items-center md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-11 w-11 place-items-center"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </nav>
-    </>
-  )
-}
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-border bg-background md:hidden">
+          <div className="wrap flex flex-col py-3 [&>a]:h-12 [&>a]:px-0 [&>a]:text-lg">{links}</div>
+        </div>
+      )}
+    </header>
+  );
+};

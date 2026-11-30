@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Send, Sparkles, Trash2, Info } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Send, Trash2, Info } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { StarBackground } from "@/components/StarBackground";
 import { ChatMessage } from "@/components/ChatMessage";
 import { StarterQuestions } from "@/components/StarterQuestions";
 import { VirtualAvatar } from "@/components/VirtualAvatar";
@@ -122,117 +122,88 @@ export const AskMe = () => {
       : "thinking";
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
-      <StarBackground />
+    <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-12 px-4">
-        <div className="container mx-auto max-w-3xl">
-          {/* Header */}
-          <header className="text-center mb-8">
-            <div className="flex justify-center mb-4">
-              <VirtualAvatar state={avatarState} />
+      <main id="main" className="flex-1 pt-28 pb-16">
+        <div className="wrap max-w-[56rem]">
+          <header className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <VirtualAvatar state={avatarState} size={88} />
+            <div>
+              <h1 className="text-4xl font-extrabold tracking-[-0.03em] md:text-5xl">Ask Virtual Johnson</h1>
+              <p className="mt-3 max-w-[36rem] leading-relaxed text-muted-foreground">
+                An AI that has read my CV, blog posts and projects. Ask about my experience, my stack, or anything I've built.
+              </p>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-medium mb-4">
-              <Sparkles size={12} />
-              <span>Experimental · powered by OpenRouter</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-3">
-              Chat with <span className="text-primary">Virtual Johnson</span>
-            </h1>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              An AI agent trained on my CV, blog posts, and projects. Ask about my experience, my tech stack, the projects I've built, or anything else.
-            </p>
           </header>
 
-          {/* Chat panel */}
-          <div className="bg-card/80 border-2 dark:border-border/50 border-primary/20 rounded-2xl shadow-2xl dark:shadow-primary/5 shadow-xl overflow-hidden flex flex-col h-[60vh] min-h-[420px]">
-            {/* Messages */}
-            <div
-              ref={scrollRef}
-              className="flex-1 overflow-y-auto custom-scrollbar px-4 md:px-6 py-6 space-y-4"
-            >
+          <div className="sheet mt-8 flex h-[62vh] min-h-[26rem] flex-col">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5 md:px-6">
+              <p className="readout text-muted-foreground">
+                <span
+                  className={`mr-2 inline-block h-2 w-2 rounded-full align-[1px] ${isStreaming ? "bg-live" : "bg-border"}`}
+                  aria-hidden="true"
+                />
+                {isStreaming ? (streamingContent ? "Replying" : "Thinking") : "Ready"} · RAG over CV and posts
+              </p>
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+                >
+                  <Trash2 size={14} aria-hidden="true" />
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div ref={scrollRef} className="flex-1 space-y-5 overflow-y-auto px-4 py-6 md:px-6" aria-live="polite">
               {isEmpty ? (
-                <div className="h-full flex flex-col justify-center items-center text-center space-y-6 px-2">
-                  <p className="text-muted-foreground max-w-md text-sm md:text-base">
-                    Hey — I'm an AI version of Johnson. I've read all his blog posts and know about his work. What would you like to know?
+                <div className="flex h-full flex-col justify-end gap-5">
+                  <p className="max-w-[34rem] text-muted-foreground">
+                    Start with one of these, or type your own question below. Any language works.
                   </p>
                   <StarterQuestions onPick={sendMessage} disabled={isStreaming} />
                 </div>
               ) : (
                 <>
                   {messages.map((m, i) => (
-                    <ChatMessage key={i} role={m.role} content={m.content} />
+                    <ChatMessage key={i} role={m.role} content={m.content} isError={m.isError} />
                   ))}
-                  {isStreaming && (
-                    <ChatMessage
-                      role="assistant"
-                      content={streamingContent}
-                      isStreaming
-                    />
-                  )}
+                  {isStreaming && <ChatMessage role="assistant" content={streamingContent} isStreaming />}
                 </>
               )}
             </div>
 
-            {/* Input bar */}
-            <form
-              onSubmit={handleSubmit}
-              className="border-t border-border/50 bg-background/50 px-3 md:px-4 py-3"
-            >
+            <form onSubmit={handleSubmit} className="border-t border-border p-3 md:p-4">
+              <label htmlFor="ask-input" className="sr-only">Your question</label>
               <div className="flex items-end gap-2">
                 <textarea
+                  id="ask-input"
                   ref={textareaRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask me anything — in any language…"
+                  placeholder="Ask me anything…"
                   rows={1}
                   disabled={isStreaming}
-                  className="flex-1 resize-none custom-scrollbar bg-background/80 border dark:border-border/50 border-primary/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none rounded-xl px-4 py-3 text-foreground placeholder:text-foreground/40 transition-all disabled:opacity-60"
+                  className="field flex-1 resize-none"
                 />
-                <button
-                  type="submit"
-                  disabled={isStreaming || !input.trim()}
-                  aria-label="Send message"
-                  className="cosmic-button h-11 w-11 !p-0 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none"
-                >
-                  {isStreaming ? (
-                    <div className="animate-spin rounded-full h-5 w-5 border-2 border-primary-foreground border-t-transparent" />
-                  ) : (
-                    <Send size={18} />
-                  )}
+                <button type="submit" disabled={isStreaming || !input.trim()} aria-label="Send message" className="key key-primary h-11 w-11 !p-0">
+                  <Send size={17} aria-hidden="true" />
                 </button>
               </div>
             </form>
           </div>
 
-          {/* Footer row */}
-          <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Info size={12} className="text-primary" />
-              <span>
-                Responses are AI-generated and may be imperfect. For anything important, use the{" "}
-                <a
-                  href={`${import.meta.env.BASE_URL}#contact`}
-                  className="text-primary hover:underline"
-                >
-                  Contact section
-                </a>
-                .
-              </span>
-            </div>
-            {messages.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClear}
-                className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors self-start sm:self-auto"
-              >
-                <Trash2 size={12} />
-                Clear conversation
-              </button>
-            )}
-          </div>
+          <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
+            <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              Answers are AI-generated and can be wrong. For anything important,{" "}
+              <Link to="/#contact" className="font-semibold text-primary underline">send me a message</Link>.
+            </span>
+          </p>
         </div>
       </main>
 

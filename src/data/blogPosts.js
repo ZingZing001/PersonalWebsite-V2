@@ -5,6 +5,71 @@ const BASE_URL = import.meta.env.BASE_URL;
 
 export const blogPosts = [
   {
+    id: 10,
+    slug: "crash-detection-ingestion-endpoint-end-to-end",
+    title: "From Tax to Crash Detection: Shipping an Ingestion Endpoint End to End",
+    date: "2026-11-30",
+    excerpt: "In September I moved to EROAD's crash-detection project and delivered, end to end, the API endpoint that receives in-vehicle telemetry: a protobuf data contract agreed with firmware, 99.9% line coverage, a gated rollout to all Asia-Pacific customers, and load tests that changed how we sized it.",
+    tags: ["EROAD", "Career", "Java", "AWS", "Testing"],
+    readTime: "4 min read",
+    content: `
+## A new project
+
+In September I moved from the Tax team to EROAD's crash-detection project. My piece of it is the API endpoint that receives in-vehicle device telemetry: the place where data from the vehicle lands in our backend, so the rest of the system can work out whether there's been a crash.
+
+I got to build it end to end, from the first conversation with the firmware team to a production rollout for all Asia-Pacific customers. It's the most complete thing I've shipped so far, and these are the parts I'd do the same way again.
+
+## Agree the contract before writing code
+
+A device in the field takes far longer to update than a web page, so a mistake in the data contract lives a long time. Before I wrote any endpoint code I sat down with the firmware team and we agreed the data contract in **protobuf**: field names, types and units, written down once and shared by both sides.
+
+A few decisions came out of that conversation:
+
+- **Protobuf first, JSON too.** Devices send protobuf; the endpoint also accepts JSON, which makes testing and tooling much easier.
+- **Compressed bodies.** Requests can arrive compressed, because devices talk over mobile networks.
+- **Higher-precision GPS coordinates.** Location precision was worth settling in the contract itself.
+
+With the contract agreed, firmware and backend could build in parallel.
+
+## Validation is part of the product
+
+I started with permissive input validation, then tightened it once the firmware team confirmed the real ranges for each field. Rejecting bad data at the door is kinder than storing it and finding out months later. For an endpoint that talks to hardware, odd inputs are the normal case.
+
+That's also why the tests matter. The API tests cover **99.9% of lines**, and there are automated API tests for QA on top. The number is a by-product: it's what you get when every branch of the input handling has a test that would fail if someone broke it.
+
+## Ship it gradually
+
+Database changes go through versioned **PostgreSQL migrations**, and the load-balancer routing is configured as **infrastructure-as-code**, so it's reviewed like any other change. The feature itself sits behind a **per-customer feature toggle**. It moved through development, testing and pre-production, then into production customer by customer, until it was live for all Asia-Pacific customers.
+
+A toggle per customer means a problem stays small, and turning something off is a config change, not a redeploy.
+
+## Measure before you size
+
+Before calling it done, I ran spike tests and benchmarked six EC2 and RDS instance families, weighing performance against cost. That changed a few defaults:
+
+- the application moved off burstable instances onto **compute-optimised servers** with CPU-based autoscaling;
+- the database moved to cost-efficient **ARM (Graviton) instances** with upgraded storage;
+- the database engine was upgraded to **PostgreSQL 14.22**, and availability alarms now watch the service.
+
+Burstable instances run on CPU credits. That's fine for quiet, spiky workloads, but it's a risk for a service that has to absorb bursts whenever devices send them. A load test is the cheapest place to learn that.
+
+## Where AI fits
+
+I use AI tooling a lot, and it makes me faster once I understand what I'm building. The contract and the architecture still come first, and those I work out with people. The order that works for me: understand the system, agree the interface with the people on the other side, then let the tools speed up the typing.
+
+## What I'm taking from it
+
+- **Agree the contract first**, with the people who own the other end.
+- **Treat validation and tests as features**, not chores.
+- **Ship behind a toggle**, and roll out one customer at a time.
+- **Measure before you right-size.**
+
+Every event this endpoint receives comes from a real vehicle on a real road. That's a good reason to get the boring parts right.
+
+Thanks for reading.
+    `
+  },
+  {
     id: 9,
     slug: "from-intern-to-graduate-engineer-learning-java-at-eroad",
     title: "From Intern to Graduate Engineer: Back to Java on the Tax Team",
@@ -14,6 +79,8 @@ export const blogPosts = [
     readTime: "7 min read",
     image: `${BASE_URL}blog/InternAtEroad2026.JPG`,
     content: `
+> **Update, November 2026:** I've since moved from the Tax team to EROAD's crash-detection project. Read [From Tax to Crash Detection](/PersonalWebsite-V2/blog/crash-detection-ingestion-endpoint-end-to-end) for what came next. The post below describes my first months as a graduate.
+
 ## A New Chapter at EROAD
 
 Earlier this year I wrapped up my internship at EROAD. This post is about what came next: stepping into a full **Graduate Software Engineer** role and joining the **Tax team**. New team, new domain, and a return to a familiar language in a very unfamiliar setting—**Java**.
@@ -468,6 +535,8 @@ If you're interested in AI agents, my advice: start with the fundamentals of goo
     readTime: "5 min read",
     image: `${BASE_URL}projects/project1.png`,
     content: `
+> **Update, November 2026:** the cosmic theme, star background and snap scrolling described below are gone. The site was redesigned around an "event data recorder": a graph-paper ground, a career trace in the hero, Overpass type and no scroll-jacking. The dark/light toggle and the contact form stayed.
+
 ## Why I Built a New Portfolio
 
 As a developer, having a personal portfolio is essential. It's not just a place to showcase projects—it's a reflection of who you are as a developer.
