@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { EVENTS, NOW_X } from "@/data/timeline";
+import { EVENTS, NOW_X, eventKey } from "@/data/timeline";
 
 // Deterministic signal: low sensor noise plus a damped ring-down after each
 // event, the shape an accelerometer trace takes after an impact.
@@ -21,7 +21,9 @@ const pathBetween = (from, to) => {
   return `M${pts.join(" L")}`;
 };
 const TRACE = pathBetween(0, NOW_X);
-const SPIKE = Object.fromEntries(EVENTS.map((e) => [e.id, pathBetween(e.x, Math.min(e.x + RING, NOW_X))]));
+const SPIKE = Object.fromEntries(EVENTS.map((e) => [eventKey(e), pathBetween(e.x, Math.min(e.x + RING, NOW_X))]));
+const MAJOR = EVENTS.filter((e) => !e.minor);
+const MINOR = EVENTS.filter((e) => e.minor);
 
 // Chart-recorder timing: the pen moves at constant speed, so each label can
 // appear exactly when the pen reaches its event.
@@ -58,8 +60,8 @@ export const EventTrace = () => {
           </g>
           {EVENTS.map((e) => (
             <path
-              key={e.id}
-              d={SPIKE[e.id]}
+              key={eventKey(e)}
+              d={SPIKE[eventKey(e)]}
               fill="none"
               className="spike-flash stroke-primary"
               style={{ animationDelay: at(e.x) }}
@@ -95,18 +97,37 @@ export const EventTrace = () => {
           <span className="sr-only">{paused ? "Resume the trace animation" : "Pause the trace animation"}</span>
         </button>
 
+        {/* Promotions: a short tick across the trace with a small readout. */}
+        {MINOR.map((e) => (
+          <a
+            key={eventKey(e)}
+            href={`#${e.id}`}
+            onMouseEnter={() => setActive(eventKey(e))}
+            onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(eventKey(e))}
+            onBlur={() => setActive(null)}
+            className="mark-up group absolute flex -translate-x-px flex-col items-start"
+            style={{ left: `${e.x / 10}%`, top: "7.25rem", animationDelay: at(e.x) }}
+            aria-label={`${e.label}, ${e.date}`}
+            title={`${e.label} · ${e.date}`}
+          >
+            <span className="readout whitespace-nowrap pl-1.5 text-muted-foreground group-hover:text-primary">{e.short}</span>
+            <span className="mt-1 h-7 border-l border-border group-hover:border-primary" aria-hidden="true" />
+          </a>
+        ))}
+
         <ol className="absolute inset-0" aria-label="Career events">
-          {EVENTS.map((e) => (
+          {MAJOR.map((e) => (
             <li
-              key={e.id}
+              key={eventKey(e)}
               className={cn("absolute w-max -translate-x-px", e.side === "up" ? "mark-up top-0" : "mark-down bottom-0")}
               style={{ left: `${e.x / 10}%`, animationDelay: at(e.x) }}
             >
               <a
                 href={`#${e.id}`}
-                onMouseEnter={() => setActive(e.id)}
+                onMouseEnter={() => setActive(eventKey(e))}
                 onMouseLeave={() => setActive(null)}
-                onFocus={() => setActive(e.id)}
+                onFocus={() => setActive(eventKey(e))}
                 onBlur={() => setActive(null)}
                 className={cn(
                   "group flex gap-2 border-l pl-2 transition-colors",
@@ -119,10 +140,11 @@ export const EventTrace = () => {
                     <Logo e={e} />
                     <span className={cn("readout", e.live ? "text-foreground" : "text-muted-foreground")}>
                       {e.date}
+                      {e.note && <span className="ml-1.5">· {e.note}</span>}
                       {e.live && <span className="ml-1.5 text-live">● now</span>}
                     </span>
                   </span>
-                  <span className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary">{e.label}</span>
+                  <span className="max-w-[15rem] text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">{e.label}</span>
                 </span>
               </a>
             </li>
@@ -143,7 +165,7 @@ export const EventTrace = () => {
         </div>
         <ol className="mt-4 divide-y divide-border border-y border-border" aria-label="Career events">
           {[...EVENTS].reverse().map((e) => (
-            <li key={e.id}>
+            <li key={eventKey(e)}>
               <a href={`#${e.id}`} className="flex min-h-12 items-center gap-4 py-2.5">
                 <span className={cn("readout w-16 shrink-0", e.live ? "text-foreground" : "text-muted-foreground")}>{e.date}</span>
                 <Logo e={e} />
