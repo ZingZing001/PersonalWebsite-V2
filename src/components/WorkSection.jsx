@@ -45,7 +45,7 @@ const LOG = [
     when: "2024-12 → now",
     role: "Graduate Teaching Assistant",
     org: "University of Auckland · ENGGEN 299",
-    body: "Run hands-on workshop labs for second-year engineering students: laser cutters, 3D printers, soldering and machine-shop tools, with one-to-one feedback.",
+    body: "Promoted from Step I (2024) to Step II (2025) and Step III (2026). I run hands-on workshop labs for second-year engineering students: laser cutters, 3D printers, soldering and machine-shop tools, with one-to-one feedback.",
   },
   {
     id: "iking",
@@ -101,7 +101,15 @@ export const WorkSection = () => {
               </p>
               <div className="max-w-[46rem]">
                 <h3 className="text-xl font-bold text-foreground md:text-2xl">{e.role}</h3>
-                <p className="mt-1 font-semibold text-primary">{e.org}</p>
+                <p className="mt-1 font-semibold text-primary">
+                  {/* Overpass's middle dot hugs the next word, so space it explicitly. */}
+                  {e.org.split(" · ").map((part, i) => (
+                    <span key={part}>
+                      {i > 0 && <span className="mx-2 text-muted-foreground" aria-hidden="true">·</span>}
+                      {part}
+                    </span>
+                  ))}
+                </p>
                 {e.body && <p className="mt-3 leading-relaxed text-muted-foreground">{e.body}</p>}
                 {e.facts && (
                   <ul className="mt-4 space-y-2">
