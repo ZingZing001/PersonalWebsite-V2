@@ -9,9 +9,10 @@ compatibility_flags = ["nodejs_compat"]
 ALLOWED_ORIGINS = "https://zingzing001.github.io"
 # Comma-separated free-model fallback chain — OpenRouter tries them in order and
 # skips rate-limited ones (max 3). Leave blank to use the worker's default chain.
+# IDs OpenRouter has retired are dropped at runtime (checked against its catalogue).
 # Avoid the random "openrouter/free" router: it can pick moderation models that
 # reply "safe"/"unsafe" instead of chatting. Swap slugs without code changes.
-OPENROUTER_MODEL = "qwen/qwen3-next-80b-a3b-instruct:free,openai/gpt-oss-120b:free,meta-llama/llama-3.3-70b-instruct:free"
+OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free,google/gemma-4-31b-it:free,baidu/ernie-5.5-flash-preview:free"
 # Optional: shown in your OpenRouter dashboard analytics.
 SITE_URL = "https://zingzing001.github.io/PersonalWebsite-V2/"
 SITE_TITLE = "Ask Virtual Johnson"
