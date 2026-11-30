@@ -1,5 +1,7 @@
 name = "ask-johnson"
 main = "src/index.ts"
+# Personal Cloudflare account (the login also sees GetStrengthGym).
+account_id = "421b01836dff7540369d22138cb70b9a"
 compatibility_date = "2025-01-15"
 compatibility_flags = ["nodejs_compat"]
 
