@@ -1,61 +1,49 @@
-import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowLeft, Calendar, Clock, Tag, Share2, BookOpen, ArrowRight, Copy, Check } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
-import { StarBackground } from "@/components/StarBackground";
-import { Footer } from "@/components/Footer";
-import { getPostBySlug, getSortedPosts } from "@/data/blogPosts";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { ArrowLeft, Check, Copy, Share2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark, oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PostRow } from "@/components/PostRow";
+import { getPostBySlug, getSortedPosts } from "@/data/blogPosts";
 
-// Code block component with syntax highlighting and copy button
+const useIsDark = () => {
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+  useEffect(() => {
+    const obs = new MutationObserver(() => setIsDark(document.documentElement.classList.contains("dark")));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+  return isDark;
+};
+
 const CodeBlock = ({ language, children }) => {
   const [copied, setCopied] = useState(false);
-  const [isDark, setIsDark] = useState(document.documentElement.classList.contains("dark"));
+  const isDark = useIsDark();
 
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(children);
+  const copy = async () => {
+    await navigator.clipboard.writeText(children);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="relative group my-6">
-      {/* Language badge */}
-      {language && (
-        <span className="absolute top-3 left-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          {language}
-        </span>
-      )}
-      {/* Copy button */}
-      <button
-        onClick={handleCopy}
-        className="absolute top-3 right-3 p-2 rounded-lg bg-background/50 hover:bg-background/80 text-muted-foreground hover:text-foreground transition-all opacity-0 group-hover:opacity-100"
-        aria-label="Copy code"
-      >
-        {copied ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
-      </button>
+    <div className="not-prose my-7 overflow-hidden rounded-[2px] border border-border">
+      <div className="flex items-center justify-between border-b border-border bg-background px-4">
+        <span className="readout text-muted-foreground">{language || "text"}</span>
+        <button type="button" onClick={copy} className="grid h-10 w-10 place-items-center text-muted-foreground hover:text-foreground" aria-label="Copy code">
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+        </button>
+      </div>
       <SyntaxHighlighter
         language={language || "text"}
         style={isDark ? oneDark : oneLight}
-        customStyle={{
-          margin: 0,
-          borderRadius: "0.75rem",
-          padding: "2.5rem 1.5rem 1.5rem",
-          fontSize: "0.875rem",
-          border: isDark ? "2px solid hsl(var(--border) / 0.5)" : "2px solid hsl(var(--primary) / 0.2)",
-        }}
+        customStyle={{ margin: 0, borderRadius: 0, padding: "1.25rem 1.5rem", fontSize: "0.875rem", background: "transparent" }}
+        codeTagProps={{ style: { fontFamily: "var(--font-mono)" } }}
         showLineNumbers={children.split("\n").length > 3}
-        wrapLines
       >
         {children}
       </SyntaxHighlighter>
@@ -63,250 +51,100 @@ const CodeBlock = ({ language, children }) => {
   );
 };
 
-// Inline code component
-const InlineCode = ({ children }) => (
-  <code className="text-primary bg-primary/10 px-1.5 py-0.5 rounded-md font-mono text-sm">
-    {children}
-  </code>
-);
-
-// Custom image component with caption support
-const BlogImage = ({ src, alt }) => (
-  <figure className="my-8">
-    <img
-      src={src}
-      alt={alt || ""}
-      className="w-full rounded-xl shadow-lg border-2 dark:border-border/50 border-primary/20"
-      loading="lazy"
-    />
-    {alt && (
-      <figcaption className="text-center text-sm text-muted-foreground mt-3 italic">
-        {alt}
-      </figcaption>
-    )}
-  </figure>
-);
+const fmt = (d) => new Date(d).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" });
 
 export const BlogPost = () => {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
-  
-  // Get related posts (excluding current)
-  const relatedPosts = getSortedPosts()
-    .filter(p => p.slug !== slug)
-    .slice(0, 2);
+  if (!post) return <Navigate to="/blog" replace />;
 
-  // If post not found, redirect to blog
-  if (!post) {
-    return <Navigate to="/blog" replace />;
-  }
+  const more = getSortedPosts().filter((p) => p.slug !== slug).slice(0, 3);
 
-  const handleShare = async () => {
+  const share = async () => {
     if (navigator.share) {
-      await navigator.share({
-        title: post.title,
-        text: post.excerpt,
-        url: window.location.href,
-      });
+      await navigator.share({ title: post.title, text: post.excerpt, url: window.location.href }).catch(() => {});
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success("Link copied");
     }
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
-      <StarBackground />
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-
-      <main className="flex-1 pt-24 pb-16 px-4">
-        <article className="container mx-auto max-w-3xl text-left">
-          {/* Back Link */}
-          <Link 
-            to="/blog" 
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8 group"
-          >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Blog
+      <main id="main" className="flex-1 pt-24 pb-24">
+        <article className="wrap">
+          <Link to="/blog" className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span className="link-draw">All writing</span>
           </Link>
 
-          {/* Header */}
-          <header className="mb-10">
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {post.tags.map((tag, index) => (
-                <span 
-                  key={index} 
-                  className="px-3 py-1.5 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center gap-1.5"
-                >
-                  <Tag size={12} />
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-foreground">
-              {post.title}
-            </h1>
-
-            {/* Meta Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-border/50">
-              <div className="flex items-center gap-6 text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Calendar size={16} className="text-primary" />
-                  {new Date(post.date).toLocaleDateString('en-US', { 
-                    month: 'long', 
-                    day: 'numeric', 
-                    year: 'numeric' 
-                  })}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Clock size={16} className="text-primary" />
-                  {post.readTime}
-                </span>
+          <div className="sheet mx-auto mt-6 max-w-[52rem] px-5 py-10 sm:px-10 md:px-14 md:py-14">
+            <header>
+              <p className="readout text-muted-foreground">
+                <time dateTime={post.date}>{fmt(post.date)}</time>
+                <span className="px-2" aria-hidden="true">·</span>
+                {post.readTime}
+              </p>
+              <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl">{post.title}</h1>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+                <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Tags">
+                  {post.tags.map((t) => (
+                    <li key={t} className="readout text-foreground">{t}</li>
+                  ))}
+                </ul>
+                <button type="button" onClick={share} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">
+                  <Share2 size={15} aria-hidden="true" />
+                  Share
+                </button>
               </div>
-              
-              <button 
-                onClick={handleShare}
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors px-3 py-1.5 rounded-lg hover:bg-primary/10"
-              >
-                <Share2 size={16} />
-                <span className="text-sm">Share</span>
-              </button>
-            </div>
-          </header>
+            </header>
 
-          {/* Featured Image */}
-          {post.image && (
-            <div className="mb-10 rounded-2xl overflow-hidden border-2 dark:border-border/50 border-primary/20 shadow-xl">
-              <img 
-                src={post.image} 
-                alt={post.title} 
-                className="w-full h-64 md:h-96 object-cover"
-              />
-            </div>
-          )}
+            {post.image && (
+              <img src={post.image} alt="" className="mt-8 aspect-[16/9] w-full rounded-[2px] border border-border object-cover" />
+            )}
 
-          {/* Content */}
-          <div className="prose prose-lg dark:prose-invert max-w-none 
-            prose-headings:text-foreground prose-headings:font-bold prose-headings:leading-tight
-            prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4
-            prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-            prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
-            prose-strong:text-foreground prose-strong:font-semibold
-            prose-a:text-primary prose-a:font-medium prose-a:no-underline hover:prose-a:underline
-            prose-ul:text-muted-foreground prose-ul:my-6
-            prose-ol:text-muted-foreground prose-ol:my-6
-            prose-li:marker:text-primary prose-li:my-2
-            prose-blockquote:border-l-4 prose-blockquote:border-l-primary prose-blockquote:bg-primary/5 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:text-muted-foreground
-            prose-hr:border-border/50 prose-hr:my-12
-          ">
-            <ReactMarkdown
-              components={{
-                code({ inline, className, children, ...props }) {
-                  const match = /language-(\w+)/.exec(className || "");
-                  const codeString = String(children).replace(/\n$/, "");
-                  
-                  if (!inline && match) {
-                    return <CodeBlock language={match[1]}>{codeString}</CodeBlock>;
-                  }
-                  
-                  if (!inline && codeString.includes("\n")) {
-                    return <CodeBlock>{codeString}</CodeBlock>;
-                  }
-                  
-                  return <InlineCode {...props}>{children}</InlineCode>;
-                },
-                img({ src, alt }) {
-                  return <BlogImage src={src} alt={alt} />;
-                },
-                pre({ children }) {
-                  // Just render children, CodeBlock handles the styling
-                  return <>{children}</>;
-                },
-              }}
+            <div
+              className="prose prose-lg mt-10 max-w-[68ch] text-foreground dark:prose-invert
+                prose-headings:font-bold prose-headings:tracking-[-0.02em] prose-headings:text-foreground
+                prose-h2:mt-12 prose-h2:text-2xl prose-h3:text-xl
+                prose-p:leading-[1.75] prose-p:text-foreground/85 prose-li:text-foreground/85
+                prose-strong:text-foreground prose-a:font-semibold prose-a:text-primary prose-a:underline-offset-4
+                prose-li:marker:text-muted-foreground prose-hr:border-border
+                prose-blockquote:rounded-[2px] prose-blockquote:border prose-blockquote:border-border prose-blockquote:bg-background prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-foreground
+                prose-code:rounded-[2px] prose-code:bg-background prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.875em] prose-code:font-normal prose-code:before:content-none prose-code:after:content-none
+                prose-img:rounded-[2px] prose-img:border prose-img:border-border"
             >
-              {post.content}
-            </ReactMarkdown>
-          </div>
-
-          {/* Post Footer */}
-          <div className="mt-16 p-8 bg-card/50 rounded-2xl border-2 border-border/50">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-                  <BookOpen className="text-primary" size={20} />
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground">Thanks for reading!</p>
-                  <p className="text-sm text-muted-foreground">Hope you found this article helpful</p>
-                </div>
-              </div>
-              <Link 
-                to="/blog"
-                className="cosmic-button inline-flex items-center gap-2"
+              <ReactMarkdown
+                components={{
+                  code({ className, children }) {
+                    const match = /language-(\w+)/.exec(className || "");
+                    const text = String(children).replace(/\n$/, "");
+                    if (match || text.includes("\n")) return <CodeBlock language={match?.[1]}>{text}</CodeBlock>;
+                    return <code>{children}</code>;
+                  },
+                  pre: ({ children }) => <>{children}</>,
+                  img: ({ src, alt }) => <img src={src} alt={alt || ""} loading="lazy" />,
+                }}
               >
-                More Articles <ArrowRight size={16} />
-              </Link>
+                {post.content}
+              </ReactMarkdown>
             </div>
           </div>
 
-          {/* Related Posts */}
-          {relatedPosts.length > 0 && (
-            <section className="mt-16">
-              <h2 className="text-2xl font-bold mb-8">
-                Continue <span className="text-primary">Reading</span>
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {relatedPosts.map((relatedPost) => (
-                  <Link
-                    key={relatedPost.id}
-                    to={`/blog/${relatedPost.slug}`}
-                    className="group bg-card/90 border-2 dark:border-border/50 border-primary/20 rounded-xl overflow-hidden shadow-lg card-hover"
-                  >
-                    {/* Image */}
-                    <div className="h-36 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
-                      {relatedPost.image ? (
-                        <img 
-                          src={relatedPost.image} 
-                          alt={relatedPost.title} 
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-3xl">📝</span>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <div className="p-5">
-                      <h3 className="font-semibold mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                        {relatedPost.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                        {relatedPost.excerpt}
-                      </p>
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <Calendar size={12} />
-                          {new Date(relatedPost.date).toLocaleDateString('en-US', { 
-                            month: 'short', 
-                            day: 'numeric' 
-                          })}
-                        </span>
-                        <span className="text-primary font-medium flex items-center gap-1 group-hover:gap-1.5 transition-all">
-                          Read <ArrowRight size={12} />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
+          {more.length > 0 && (
+            <section aria-labelledby="more-title" className="mx-auto mt-20 max-w-[76rem]">
+              <h2 id="more-title" className="text-3xl font-extrabold">More writing</h2>
+              <ol className="mt-8 border-t border-foreground">
+                {more.map((p) => (
+                  <PostRow key={p.slug} post={p} />
                 ))}
-              </div>
+              </ol>
             </section>
           )}
         </article>
       </main>
-
       <Footer />
     </div>
   );

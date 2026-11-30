@@ -52,25 +52,27 @@ const STATIC_SOURCES = [
   {
     source: "About",
     title: "Who I am",
-    text: `I'm Johnson Zhang (Runjia Zhang), a passionate software developer based in New Zealand. I specialise in front-end development and have experience working with various modern frameworks and libraries. I love creating dynamic, user-friendly web applications and care about writing clean, maintainable code while continuously improving my skills.
+    text: `I'm Johnson Zhang (Runjia Zhang), based in Auckland, New Zealand. I'm a Graduate Software Engineer at EROAD and a final-year Software Engineering student at the University of Auckland.
 
-Areas I focus on:
-- Front-End Development: building responsive, interactive UIs with React, Vue, and Angular.
-- Back-End Development: RESTful APIs and databases with Node.js, Express, and MongoDB.
-- Full-Stack Development: gluing front-end and back-end together into seamless web applications.
-- UI/UX Design: user-centred designs through research, wireframing, and prototyping.
+How I work: I learn how a system is built before I change it, then use AI tooling to move faster. I like working close to the people who use what I build, like a forward-deployed engineer: agreeing contracts with the teams on the other end, chasing data problems to their root, and owning a product backlog.
 
-You can find me on GitHub (ZingZing001), LinkedIn (runjiazhangnz), and Instagram (zingzing.d). The Contact section on this site is the best way to reach me for project enquiries.`,
+At EROAD I've worked as an AI intern (Order-to-Cash data quality and an AI order-monitoring agent), then on the Tax team (a weekly road-tax direct-debit reconciliation export), and now on the crash-detection project, where I delivered the API endpoint that receives in-vehicle telemetry, rolled out to all Asia-Pacific customers with 99.9% line coverage.
+
+Outside work: I'm a national-level powerlifter aiming for world class, with best lifts of a 197.5 kg squat, 175 kg bench press and 245 kg deadlift (617.5 kg total). I'm also Product Owner for the Auckland University Strength Society's platform, a teaching assistant for ENGGEN 299, a 2nd Dan black belt, Level 10 piano, and a former barista at Hulucat.
+
+You can find me on GitHub (ZingZing001), LinkedIn (runjiazhangnz) and Instagram (zingzing.d). The Contact section on this site is the best way to reach me.`,
   },
   {
     source: "Projects",
     title: "Featured projects",
     text: `Selected projects I've built:
 
-- Portfolio Website (this site) — React 19 + Vite + Tailwind v4, with snap-scroll sections, a blog, dark/light themes, and a cosmic visual style with star and meteor effects. Deployed to GitHub Pages.
-- Plateful — a MERN-stack food/recipe app exploring full-stack patterns end-to-end.
-- Watermark Removal Tool — a Python + PyQt5 + OpenCV desktop tool for batch-removing watermarks from images.
-- Guess Who's the Thief — a Java + JavaFX game integrating the OpenAI API to drive interactive detective-style gameplay.`,
+- MyAUSS member platform (live, I'm Product Owner): membership, events and QR check-in for the Auckland University Strength Society, with Stripe payments and an offline-capable check-in scanner. React, TypeScript, Express, Prisma, PostgreSQL, deployed on Railway. https://github.com/ProjectAuss2026/Myauss
+- EVolocity telemetry dashboard (capstone): ESP32 boards stream telemetry over MQTT to a Node.js backend and a live React dashboard, with power-breach alerts.
+- This site and Virtual Johnson: React 19, Vite and Tailwind v4, with a RAG chatbot on Cloudflare Workers. The site was redesigned in November 2026 around an "event data recorder" look: a graph-paper background, a career trace in the hero and Overpass type.
+- Guess Who's the Thief: a Java/JavaFX investigation game with OpenAI-powered suspect dialogue.
+- Watermark removal tool: Python and PyQt5 batch removal for PDFs, images and Word files.
+- Plateful: a MERN-stack restaurant discovery app built as a team.`,
   },
 ];
 

@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { StarBackground } from "@/components/StarBackground";
 
 const ADMIN_URL =
   (import.meta.env.VITE_CHAT_API_URL || "").replace(/\/chat\/?$/, "") +
@@ -38,7 +37,7 @@ const Bar = ({ label, count, max, title }) => (
 );
 
 const Card = ({ icon: Icon, title, children }) => (
-  <div className="bg-card/80 border-2 dark:border-border/50 border-primary/20 rounded-2xl p-5 shadow-lg dark:shadow-primary/5">
+  <div className="sheet p-5">
     <div className="flex items-center gap-2 mb-4 text-primary">
       <Icon size={18} />
       <h2 className="font-semibold text-foreground">{title}</h2>
@@ -108,14 +107,13 @@ export const Admin = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
-      <StarBackground />
       <Navbar />
 
       <main className="flex-1 pt-24 pb-12 px-4">
-        <div className="container mx-auto max-w-5xl">
+        <div className="wrap max-w-5xl">
           {!stats ? (
             // Gated login screen
-            <div className="max-w-sm mx-auto mt-10 bg-card/80 border-2 dark:border-border/50 border-primary/20 rounded-2xl p-6 shadow-xl">
+            <div className="max-w-sm mx-auto mt-10 sheet p-6">
               <div className="flex items-center gap-2 mb-4 text-primary">
                 <Lock size={18} />
                 <h1 className="font-semibold text-foreground">Analytics login</h1>
@@ -131,13 +129,13 @@ export const Admin = () => {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Admin token"
                   autoFocus
-                  className="w-full bg-background/80 border dark:border-border/50 border-primary/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none rounded-xl px-4 py-2.5 text-foreground placeholder:text-foreground/40"
+                  className="field"
                 />
                 {error && <p className="text-sm text-red-400">{error}</p>}
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="cosmic-button w-full !py-2.5 disabled:opacity-50"
+                  className="key key-primary w-full"
                 >
                   {loading ? "Checking…" : "View analytics"}
                 </button>
