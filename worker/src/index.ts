@@ -45,9 +45,9 @@ const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 // otherwise pick — those reply with "safe"/"unsafe" instead of chatting.
 // OpenRouter caps the models[] array at 3.
 const DEFAULT_MODELS = [
-  "qwen/qwen3-next-80b-a3b-instruct:free",
-  "openai/gpt-oss-120b:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "google/gemma-4-31b-it:free",
+  "baidu/ernie-5.5-flash-preview:free",
 ];
 
 // A second, provider-diverse batch of capable free instruct models, tried when
@@ -55,10 +55,47 @@ const DEFAULT_MODELS = [
 // Nous) mean separate upstream rate-limit pools, so this frequently succeeds
 // when the primary 429s. (OpenRouter caps models[] at 3 per request.)
 const SECONDARY_MODELS = [
-  "google/gemma-4-31b-it:free",
-  "nvidia/nemotron-3-super-120b-a12b:free",
-  "nousresearch/hermes-3-llama-3.1-405b:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "recursive/flint-v1.0:free",
 ];
+
+// Free model IDs churn: OpenRouter retires them without notice, and a stale ID
+// just fails (twice now, ending in an all-429 "busy" reply). Check the public
+// catalogue (cached in KV) and drop any configured model it no longer lists.
+const MODELS_ENDPOINT = "https://openrouter.ai/api/v1/models";
+const CATALOGUE_KEY = "openrouter:free-models";
+const CATALOGUE_TTL_SECONDS = 6 * 60 * 60;
+// Never auto-pick moderation models: they reply "safe"/"unsafe" instead of chatting.
+const NOT_CHAT = /guard|safety|moderat/i;
+
+async function listedFreeModels(env: Env): Promise<string[] | null> {
+  try {
+    const cached = await env.RATE_LIMIT.get(CATALOGUE_KEY);
+    if (cached) return JSON.parse(cached) as string[];
+    const res = await fetch(MODELS_ENDPOINT);
+    if (!res.ok) return null;
+    const { data } = (await res.json()) as { data: { id: string }[] };
+    const ids = data.map((m) => m.id).filter((id) => id.endsWith(":free"));
+    await env.RATE_LIMIT.put(CATALOGUE_KEY, JSON.stringify(ids), {
+      expirationTtl: CATALOGUE_TTL_SECONDS,
+    });
+    return ids;
+  } catch {
+    return null; // catalogue unreachable: use the configured lists as-is
+  }
+}
+
+// The free batches to try, minus models the catalogue no longer lists. If every
+// configured model is gone, fall back to whatever free chat models are listed.
+export function freeBatches(batches: string[][], listed: string[] | null): string[][] {
+  if (!listed) return batches;
+  const live = new Set(listed);
+  const kept = batches.map((b) => b.filter((m) => live.has(m))).filter((b) => b.length);
+  if (kept.length) return kept;
+  const anyChat = listed.filter((id) => !NOT_CHAT.test(id)).slice(0, 3);
+  return anyChat.length ? [anyChat] : batches;
+}
 
 // Resolve the model list from config (comma-separated OPENROUTER_MODEL) or the
 // default chain. Capped at 3 (OpenRouter's models[] limit).
@@ -286,7 +323,7 @@ async function streamLLMResponse(
   messages: ChatMessage[],
   contextBlock: string,
   langInstruction: string,
-  models: string[],
+  freeModelBatches: string[][],
 ): Promise<Response> {
   const systemWithContext = `${SYSTEM_PROMPT}\n\n---\n\nCONTEXT (excerpts retrieved for this turn):\n\n${contextBlock}\n\n---\n\nLANGUAGE FOR THIS REPLY: ${langInstruction}`;
 
@@ -301,7 +338,7 @@ async function streamLLMResponse(
   // pools, so it often succeeds when the primary 429s), then an optional paid
   // model as a last resort. One short retry is allowed on the primary batch.
   const fallback = env.OPENROUTER_FALLBACK_MODEL?.trim();
-  const batches: string[][] = [models, SECONDARY_MODELS];
+  const batches: string[][] = [...freeModelBatches];
   if (fallback) batches.push([fallback]);
 
   let err: UpstreamError | undefined;
@@ -437,7 +474,11 @@ export default {
       }
       const contextBlock = formatContext(chunks);
 
-      const models = resolveModels(env);
+      const batches = freeBatches(
+        [resolveModels(env), SECONDARY_MODELS],
+        await listedFreeModels(env),
+      );
+      const models = batches[0];
 
       // Log the question for analytics without blocking the stream (privacy:
       // question text only — no IP, no identity). Classify it via the same
@@ -465,7 +506,7 @@ export default {
         body.messages,
         contextBlock,
         languageInstruction(lastUser.content),
-        models,
+        batches,
       );
       const headers = new Headers(sseResponse.headers);
       for (const [k, v] of Object.entries(cors)) headers.set(k, v);
