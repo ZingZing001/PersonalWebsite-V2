@@ -29,14 +29,18 @@ const STEPS = EVENTS.filter((e) => e.id === "uoa").map((e, i, all) => {
   const step = e.minor ? e.short : "I";
   const year = e.minor ? e.date : e.date.slice(0, 4);
   const last = i === all.length - 1;
-  const text = i === 0 ? step : `${i === 1 ? "Graduate TA · " : ""}Step ${step} · ${year}${last ? " → now" : ""}`;
+  // Step I is the hire itself: its label is the "STEP I" on the hire marker,
+  // joined to the lane by a solid line. Later steps name themselves in full.
+  const text = i === 0 ? step : `${i === 1 ? "Teaching assistant · " : ""}Step ${step} · ${year}${last ? " → now" : ""}`;
+  const when = i === 0 ? `hired ${e.date.slice(0, 4)}` : last ? `${year} to now` : year;
   return {
     key: eventKey(e),
     from: e.x,
     to: last ? NOW_X : all[i + 1].x,
     current: last,
     text,
-    title: `Graduate Teaching Assistant, Step ${step} (${year}${last ? " to now" : ""})`,
+    hire: i === 0,
+    title: `Graduate Teaching Assistant, Step ${step} (${when})`,
   };
 });
 
@@ -130,10 +134,17 @@ export const EventTrace = () => {
                   st.current ? "border-foreground" : "border-border",
                 )}
               >
-                {i > 0 && <span className="absolute -left-px -top-[2.25rem] h-[2.25rem] border-l border-dashed border-foreground/35" aria-hidden="true" />}
+                {/* Riser to the trace: solid from the hire marker, dashed from each promotion blip. */}
                 <span
                   className={cn(
-                    "readout overflow-hidden whitespace-nowrap bg-background pr-1.5 pt-0.5 group-hover:text-primary",
+                    "absolute -left-px -top-[2.25rem] h-[2.25rem] border-l",
+                    st.hire ? "border-border group-hover:border-primary" : "border-dashed border-foreground/35",
+                  )}
+                  aria-hidden="true"
+                />
+                <span
+                  className={cn(
+                    "annotation overflow-hidden whitespace-nowrap bg-background pr-1.5 pt-1 group-hover:text-primary",
                     st.current ? "text-foreground" : "text-muted-foreground",
                   )}
                 >

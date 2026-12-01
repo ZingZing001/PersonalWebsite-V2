@@ -46,7 +46,7 @@ describe('EventTrace', () => {
     const lane = screen.getByRole('list', { name: /Graduate Teaching Assistant steps/ })
     const steps = within(lane).getAllByRole('link').map((a) => a.getAttribute('title'))
     expect(steps).toEqual([
-      'Graduate Teaching Assistant, Step I (2024)',
+      'Graduate Teaching Assistant, Step I (hired 2024)',
       'Graduate Teaching Assistant, Step II (2025)',
       'Graduate Teaching Assistant, Step III (2026 to now)',
     ])

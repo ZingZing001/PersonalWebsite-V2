@@ -67,4 +67,15 @@ test.describe('home page', () => {
     await resume.click()
     await expect(page.getByRole('button', { name: /pause the trace animation/i })).toHaveAttribute('aria-pressed', 'false')
   })
+
+  test('the nav underline follows the section on screen', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Phones use the menu instead.')
+    await page.goto('./')
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    for (const [id, name] of [['projects', 'Projects'], ['writing', 'Writing'], ['contact', 'Contact']]) {
+      await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'location')
+    }
+    await expect(page.getByTestId('nav-indicator')).toHaveCSS('opacity', '1')
+  })
 })
