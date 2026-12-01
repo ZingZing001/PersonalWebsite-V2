@@ -67,7 +67,7 @@ const LOG = [
     logo: MARK("uoa"),
     when: "2023 → 2026",
     role: "BE (Hons) Software Engineering",
-    org: "University of Auckland · GPA 6.75 / 9",
+    org: "University of Auckland · Honours GPA 7.7 / 9 (First Class range, provisional)",
   },
 ];
 
