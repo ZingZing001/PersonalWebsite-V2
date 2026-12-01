@@ -22,8 +22,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Testing pyramid, bottom up: lint, then unit + component + integration
+  # (Vitest), then E2E (Playwright) below. Both deploys wait on them.
   test:
-    name: Run Tests
+    name: Lint, unit, component & integration tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,7 +40,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit, component & integration tests
         run: npm run test:run
 
   build:
@@ -77,13 +82,47 @@ jobs:
         with:
           path: './dist'
 
+  # Top of the pyramid: the production build in real browsers, on a desktop
+  # and on two phones (iPhone/WebKit, Pixel/Chromium). The chatbot and EmailJS
+  # are faked at the network edge, so this never calls live services.
+  e2e:
+    name: E2E (Playwright · desktop, iPhone, Pixel)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
   deploy:
     name: Deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, e2e]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - name: Deploy to GitHub Pages

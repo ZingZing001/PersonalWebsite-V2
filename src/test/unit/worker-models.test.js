@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest'
-import { freeBatches } from '../../worker/src/index.ts'
+import { freeBatches } from '../../../worker/src/index.ts'
 
 describe('worker free-model selection', () => {
   const batches = [['a:free', 'gone:free'], ['b:free', 'c:free']]

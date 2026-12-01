@@ -36,7 +36,9 @@ const Bar = ({ label, count, max, title }) => (
   </div>
 );
 
-const Card = ({ icon: Icon, title, children }) => (
+const Card = ({ icon, title, children }) => {
+  const Icon = icon;
+  return (
   <div className="sheet p-5">
     <div className="flex items-center gap-2 mb-4 text-primary">
       <Icon size={18} />
@@ -44,7 +46,8 @@ const Card = ({ icon: Icon, title, children }) => (
     </div>
     {children}
   </div>
-);
+  );
+};
 
 export const Admin = () => {
   const [token, setToken] = useState(

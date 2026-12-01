@@ -4,9 +4,12 @@ import { cn } from "@/lib/utils";
 
 // Public-safe facts only, mirrored from the CV (src/data/resume.json).
 // Ids match the hero trace's event links.
+const MARK = (name) => `${import.meta.env.BASE_URL}logos/${name}.png`;
+
 const LOG = [
   {
     id: "eroad-crash",
+    logo: MARK("eroad"),
     when: "2026-09 → now",
     role: "Graduate Software Engineer",
     org: "EROAD · crash detection",
@@ -21,6 +24,7 @@ const LOG = [
   },
   {
     id: "eroad-tax",
+    logo: MARK("eroad"),
     when: "2026-02 → 2026-09",
     role: "Graduate Software Engineer",
     org: "EROAD · Tax",
@@ -28,6 +32,7 @@ const LOG = [
   },
   {
     id: "eroad-intern",
+    logo: MARK("eroad"),
     when: "2025-11 → 2026-02",
     role: "Software Engineering Intern (AI & Business)",
     org: "EROAD · Order-to-Cash",
@@ -35,6 +40,7 @@ const LOG = [
   },
   {
     id: "auss",
+    logo: MARK("auss"),
     when: "2026-02 → now",
     role: "Product Owner & Project Manager",
     org: "Auckland University Strength Society",
@@ -42,6 +48,7 @@ const LOG = [
   },
   {
     id: "uoa",
+    logo: MARK("uoa"),
     when: "2024-12 → now",
     role: "Graduate Teaching Assistant",
     org: "University of Auckland · ENGGEN 299",
@@ -49,6 +56,7 @@ const LOG = [
   },
   {
     id: "iking",
+    logo: MARK("iking"),
     when: "2024-11 → 2024-12",
     role: "Software Engineering Intern",
     org: "Iking Tech, Shaanxi",
@@ -56,6 +64,7 @@ const LOG = [
   },
   {
     id: "education",
+    logo: MARK("uoa"),
     when: "2023 → 2026",
     role: "BE (Hons) Software Engineering",
     org: "University of Auckland · GPA 6.75 / 9",
@@ -69,6 +78,17 @@ const LIFTS = [
   ["Deadlift", "245"],
   ["Total", "617.5"],
 ];
+
+const Facts = ({ facts }) => (
+  <ul className="space-y-2">
+    {facts.map((f) => (
+      <li key={f} className="grid grid-cols-[0.75rem_1fr] gap-2 leading-relaxed text-foreground">
+        <span className="mt-[0.7rem] h-px w-2.5 bg-foreground" aria-hidden="true" />
+        {f}
+      </li>
+    ))}
+  </ul>
+);
 
 export const WorkSection = () => {
   const lifting = `${import.meta.env.BASE_URL}blog/Powerlifting.webp`;
@@ -100,26 +120,34 @@ export const WorkSection = () => {
                 {e.when}
               </p>
               <div className="max-w-[46rem]">
-                <h3 className="text-xl font-bold text-foreground md:text-2xl">{e.role}</h3>
+                <div className="flex items-start gap-3">
+                  <img src={e.logo} alt="" width="36" height="36" loading="lazy" className="mt-0.5 h-9 w-9 shrink-0 rounded-[3px] object-contain" />
+                  <h3 className="text-xl font-bold text-foreground md:text-2xl">{e.role}</h3>
+                </div>
                 <p className="mt-1 font-semibold text-primary">
                   {/* Overpass's middle dot hugs the next word, so space it explicitly. */}
                   {e.org.split(" · ").map((part, i) => (
                     <span key={part}>
-                      {i > 0 && <span className="mx-2 text-muted-foreground" aria-hidden="true">·</span>}
+                      {i > 0 && <span className="ml-1.5 mr-2.5 text-muted-foreground" aria-hidden="true">·</span>}
                       {part}
                     </span>
                   ))}
                 </p>
                 {e.body && <p className="mt-3 leading-relaxed text-muted-foreground">{e.body}</p>}
                 {e.facts && (
-                  <ul className="mt-4 space-y-2">
-                    {e.facts.map((f) => (
-                      <li key={f} className="grid grid-cols-[0.75rem_1fr] gap-2 leading-relaxed text-foreground">
-                        <span className="mt-[0.7rem] h-px w-2.5 bg-foreground" aria-hidden="true" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    {/* Phones: details fold away so the log stays scannable. */}
+                    <details className="group mt-4 md:hidden">
+                      <summary className="readout inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-primary [&::-webkit-details-marker]:hidden">
+                        <span className="transition-transform duration-200 group-open:rotate-90" aria-hidden="true">›</span>
+                        Details · {e.facts.length}
+                      </summary>
+                      <Facts facts={e.facts} />
+                    </details>
+                    <div className="mt-4 hidden md:block">
+                      <Facts facts={e.facts} />
+                    </div>
+                  </>
                 )}
               </div>
             </li>
