@@ -53,6 +53,11 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1
+  mark:
+    fontFamily: "Overpass, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 800
+    lineHeight: 1
 rounded:
   hard: "2px"
   dot: "9999px"

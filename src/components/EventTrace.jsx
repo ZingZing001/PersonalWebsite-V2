@@ -120,7 +120,7 @@ export const EventTrace = () => {
         {/* Annotation lane under the trace: the GTA role from Step I to now, one
             segment per step. Dashed risers tie each step to its blip on the trace. */}
         <ol className="trace-lane absolute inset-x-0 top-[12rem] z-10 h-6" aria-label="Graduate Teaching Assistant steps, University of Auckland">
-          {STEPS.map((st, i) => (
+          {STEPS.map((st) => (
             <li key={st.key} className="absolute inset-y-0" style={{ left: `${st.from / 10}%`, width: `${(st.to - st.from) / 10}%` }}>
               <a
                 href="#uoa"
