@@ -158,6 +158,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Nav underline: swims between items (Emil: transform, interruptible transition). */
+.nav-indicator { transition: transform 260ms var(--ease-out), opacity 180ms ease; }
+
+/* Annotations on the trace (the GTA step lane): one step below readout, so
+   they read as footnotes to the recording, not as event labels. */
+@utility annotation {
+  font-family: var(--font-mono);
+  font-size: 0.65625rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Instrument keys: square-ish, press to 0.97 (Emil). */
 @utility key {
   display: inline-flex;
@@ -309,6 +323,7 @@
     animation: none;
   }
   .live-ping, .spike-flash, .trace-pen, .trace-control { display: none; }
+  .nav-indicator { transition: opacity 180ms ease; }
   .avatar-mouth { opacity: 0; }
   .key:active { transform: none; }
 }

@@ -22,6 +22,17 @@ test.describe('on a phone', () => {
     await expect(page.locator('#mobile-menu')).toHaveCount(0)
   })
 
+  test('the menu marks the current section, underlined only under the word', async ({ page }) => {
+    await page.goto('./')
+    await page.locator('#projects').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await page.getByRole('button', { name: 'Open menu' }).tap()
+    const current = page.locator('#mobile-menu [aria-current="location"]')
+    await expect(current).toHaveText('Projects')
+    const box = await current.boundingBox()
+    expect(box.width).toBeLessThan(page.viewportSize().width / 2)
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width)
+  })
+
   test('tap targets are at least 44px tall', async ({ page }) => {
     await page.goto('./')
     const targets = page.locator(

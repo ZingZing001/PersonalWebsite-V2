@@ -42,6 +42,22 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "0.04em"
+  annotation:
+    fontFamily: "Overpass Mono, ui-monospace, monospace"
+    fontSize: "0.65625rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0.06em"
+  key-label:
+    fontFamily: "Overpass, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1
+  mark:
+    fontFamily: "Overpass, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 800
+    lineHeight: 1
 rounded:
   hard: "2px"
   dot: "9999px"
@@ -54,6 +70,7 @@ components:
   key-primary:
     backgroundColor: "{colors.graphite}"
     textColor: "{colors.paper}"
+    typography: "{typography.key-label}"
     rounded: "{rounded.hard}"
     padding: "8px 18px"
     height: "44px"
@@ -93,7 +110,7 @@ Restrained: tinted neutrals plus two inks.
 - Overpass (Highway Gothic lineage) for everything; variable weights are self-hosted in `src/assets/fonts`.
 - Display at weight 800 with tight tracking; section headings at 800 and 3–3.75rem.
 - Body at 1.0625–1.125rem, line-height 1.65–1.75, measure 65–75ch.
-- Overpass Mono appears only in `readout` (uppercase, tabular numerals) for dates, channel labels, stacks and meta. Never set prose in mono.
+- Overpass Mono appears only in `readout` (12px, uppercase, tabular numerals) for dates, channel labels, stacks and meta, and in `annotation` (10.5px, wider tracking) for footnotes on the trace such as the GTA step lane. Never set prose in mono.
 
 ## Layout
 - One `.wrap` (max 76rem; 1.25rem gutters, 2.5rem from md) gives every section equal left and right edges.
