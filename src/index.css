@@ -262,6 +262,12 @@
 @keyframes rec { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.25; } }
 
 .trace-line { animation: plot var(--plot, 2.4s) linear var(--plot-delay, 0.2s) both; }
+/* The GTA lane reveals with the pen too, with headroom for its risers to the trace. */
+@keyframes plot-lane {
+  from { clip-path: inset(-3rem 100% 0 0); }
+  to { clip-path: inset(-3rem 0 0 0); }
+}
+.trace-lane { animation: plot-lane var(--plot, 2.4s) linear var(--plot-delay, 0.2s) both; }
 .trace-pen { animation: pen var(--plot, 2.4s) linear var(--plot-delay, 0.2s) both; }
 .trace-mark { animation: mark-in 260ms var(--ease-out) both; }
 .mark-up { animation: rise 420ms var(--ease-out) both; }
@@ -297,7 +303,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .trace-line, .trace-mark, .live-ping, .hero-enter > *, .mark-up, .mark-down,
+  .trace-line, .trace-lane, .trace-mark, .live-ping, .hero-enter > *, .mark-up, .mark-down,
   .spike-hover, .live-bob, .paper-feed, .rec-blink,
   .avatar-ring-speaking, .avatar-ring-thinking, .avatar-mouth, .avatar-dot {
     animation: none;
