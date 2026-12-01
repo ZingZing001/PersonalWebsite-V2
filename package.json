@@ -14,7 +14,12 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "embed": "node scripts/build-embeddings.mjs"
+    "embed": "node scripts/build-embeddings.mjs",
+    "test:unit": "vitest run src/test/unit",
+    "test:component": "vitest run src/test/components",
+    "test:integration": "vitest run src/test/integration",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -33,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
+    "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
     "@testing-library/user-event": "^14.6.1",

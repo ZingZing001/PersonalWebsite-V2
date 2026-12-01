@@ -65,7 +65,8 @@ export const EventTrace = () => {
   return (
     <>
       {/* Desktop: the full recorder, labels are the real links. */}
-      <div className="relative hidden h-[19rem] lg:block" style={timing} data-paused={paused || undefined}>
+      {/* overflow-x-clip: the pen ends its sweep translated past the track; never let it widen the page. */}
+      <div className="relative hidden h-[19rem] overflow-x-clip lg:block" style={timing} data-paused={paused || undefined}>
         <Svg className="absolute inset-x-0 top-[3.25rem] h-[13rem] w-full overflow-visible">
           {/* Paper still to come: feeds slowly towards the pen while recording. */}
           <line x1={NOW_X} x2="1000" y1={BASE} y2={BASE} className="paper-feed stroke-border" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
@@ -104,7 +105,7 @@ export const EventTrace = () => {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="trace-control readout absolute right-0 top-0 inline-flex min-h-9 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+          className="trace-control readout absolute right-0 top-0 z-20 inline-flex min-h-11 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
         >
           <span className={cn("h-2 w-2 rounded-full", paused ? "bg-border" : "rec-blink bg-live")} aria-hidden="true" />
           {paused ? "Paused" : "Recording"}

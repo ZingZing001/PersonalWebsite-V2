@@ -160,8 +160,10 @@ export const AskMe = () => {
 
             <div ref={scrollRef} className="flex-1 space-y-5 overflow-y-auto px-4 py-6 md:px-6" aria-live="polite">
               {isEmpty ? (
-                <div className="flex h-full flex-col justify-end gap-5">
-                  <p className="max-w-[34rem] text-muted-foreground">
+                // mt-auto, not justify-end: bottom-aligned when there's room, but on a short
+                // phone screen the overflow stays scrollable instead of spilling out of reach.
+                <div className="flex min-h-full flex-col gap-5">
+                  <p className="mt-auto max-w-[34rem] text-muted-foreground">
                     Start with one of these, or type your own question below. Any language works.
                   </p>
                   <StarterQuestions onPick={sendMessage} disabled={isStreaming} />
