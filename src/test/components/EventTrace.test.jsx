@@ -41,14 +41,14 @@ describe('EventTrace', () => {
     expect(within(lists[1]).getAllByRole('listitem')).toHaveLength(EVENTS.length)
   })
 
-  test('the teaching-assistant steps read as a lane from Step I to now', () => {
+  test('the teaching-assistant steps read as a lane from the hire to the role ending', () => {
     render(<EventTrace />)
     const lane = screen.getByRole('list', { name: /Graduate Teaching Assistant steps/ })
     const steps = within(lane).getAllByRole('link').map((a) => a.getAttribute('title'))
     expect(steps).toEqual([
       'Graduate Teaching Assistant, Step I (hired 2024)',
       'Graduate Teaching Assistant, Step II (2025)',
-      'Graduate Teaching Assistant, Step III (2026 to now)',
+      'Graduate Teaching Assistant, Step III (2026, ended Nov 2026)',
     ])
   })
 })

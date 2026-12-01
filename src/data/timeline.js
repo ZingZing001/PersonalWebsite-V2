@@ -13,7 +13,7 @@ const LOGO = (name) => `${import.meta.env.BASE_URL}logos/${name}.png`;
 // role: a small blip on the trace that links to the same work-log entry.
 export const EVENTS = [
   { id: "iking", org: "Iking Tech", logo: LOGO("iking"), date: "2024-11", label: "Software Engineering Intern, Iking Tech", x: x(2024, 11), amp: 22, side: "down" },
-  { id: "uoa", org: "University of Auckland", logo: LOGO("uoa"), date: "2024-12", note: "Step I", label: "Graduate Teaching Assistant, University of Auckland", x: x(2024, 12), amp: 18, side: "up" },
+  { id: "uoa", org: "University of Auckland", logo: LOGO("uoa"), date: "2024-12", ended: "Nov 2026", end: x(2026, 11), note: "Step I", label: "Graduate Teaching Assistant, University of Auckland", x: x(2024, 12), amp: 18, side: "up" },
   { id: "uoa", minor: true, org: "University of Auckland", logo: LOGO("uoa"), date: "2025", short: "II", label: "Graduate Teaching Assistant, Step II", x: x(2025, 1), amp: 9 },
   { id: "eroad-intern", org: "EROAD", logo: LOGO("eroad"), date: "2025-11", label: "AI Intern, EROAD", x: x(2025, 11), amp: 38, side: "up" },
   { id: "uoa", minor: true, org: "University of Auckland", logo: LOGO("uoa"), date: "2026", short: "III", label: "Graduate Teaching Assistant, Step III", x: x(2026, 1), amp: 9 },

@@ -58,7 +58,7 @@ How I work: I learn how a system is built before I change it, then use AI toolin
 
 At EROAD I've worked as an AI intern (Order-to-Cash data quality and an AI order-monitoring agent), then on the Tax team (a weekly road-tax direct-debit reconciliation export), and now on the crash-detection project, where I delivered the API endpoint that receives in-vehicle telemetry, rolled out to all Asia-Pacific customers with 99.9% line coverage.
 
-Outside work: I'm a national-level powerlifter aiming for world class, with best lifts of a 197.5 kg squat, 175 kg bench press and 245 kg deadlift (617.5 kg total). I'm also Product Owner for the Auckland University Strength Society's platform, a teaching assistant for ENGGEN 299, a 2nd Dan black belt, Level 10 piano, and a former barista at Hulucat.
+Outside work: I'm a national-level powerlifter aiming for world class, with best lifts of a 197.5 kg squat, 175 kg bench press and 245 kg deadlift (617.5 kg total). I'm also Product Owner for the Auckland University Strength Society's platform, a teaching assistant for ENGGEN 299 from Dec 2024 to Nov 2026 (Step I to Step III), a 2nd Dan black belt, Level 10 piano, and a former barista at Hulucat.
 
 You can find me on GitHub (ZingZing001), LinkedIn (runjiazhangnz) and Instagram (zingzing.d). The Contact section on this site is the best way to reach me.`,
   },
