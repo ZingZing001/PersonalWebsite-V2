@@ -23,7 +23,22 @@ const pathBetween = (from, to) => {
 const TRACE = pathBetween(0, NOW_X);
 const SPIKE = Object.fromEntries(EVENTS.map((e) => [eventKey(e), pathBetween(e.x, Math.min(e.x + RING, NOW_X))]));
 const MAJOR = EVENTS.filter((e) => !e.minor);
-const MINOR = EVENTS.filter((e) => e.minor);
+
+// The GTA role and its promotions, as lane segments from each step to the next.
+const STEPS = EVENTS.filter((e) => e.id === "uoa").map((e, i, all) => {
+  const step = e.minor ? e.short : "I";
+  const year = e.minor ? e.date : e.date.slice(0, 4);
+  const last = i === all.length - 1;
+  const text = i === 0 ? step : `${i === 1 ? "Graduate TA · " : ""}Step ${step} · ${year}${last ? " → now" : ""}`;
+  return {
+    key: eventKey(e),
+    from: e.x,
+    to: last ? NOW_X : all[i + 1].x,
+    current: last,
+    text,
+    title: `Graduate Teaching Assistant, Step ${step} (${year}${last ? " to now" : ""})`,
+  };
+});
 
 // Chart-recorder timing: the pen moves at constant speed, so each label can
 // appear exactly when the pen reaches its event.
@@ -97,24 +112,37 @@ export const EventTrace = () => {
           <span className="sr-only">{paused ? "Resume the trace animation" : "Pause the trace animation"}</span>
         </button>
 
-        {/* Promotions: a short tick across the trace with a small readout. */}
-        {MINOR.map((e) => (
-          <a
-            key={eventKey(e)}
-            href={`#${e.id}`}
-            onMouseEnter={() => setActive(eventKey(e))}
-            onMouseLeave={() => setActive(null)}
-            onFocus={() => setActive(eventKey(e))}
-            onBlur={() => setActive(null)}
-            className="mark-up group absolute flex -translate-x-px flex-col items-start"
-            style={{ left: `${e.x / 10}%`, top: "7.25rem", animationDelay: at(e.x) }}
-            aria-label={`${e.label}, ${e.date}`}
-            title={`${e.label} · ${e.date}`}
-          >
-            <span className="readout whitespace-nowrap pl-1.5 text-muted-foreground group-hover:text-primary">{e.short}</span>
-            <span className="mt-1 h-7 border-l border-border group-hover:border-primary" aria-hidden="true" />
-          </a>
-        ))}
+        {/* Annotation lane under the trace: the GTA role from Step I to now, one
+            segment per step. Dashed risers tie each step to its blip on the trace. */}
+        <ol className="trace-lane absolute inset-x-0 top-[12rem] z-10 h-6" aria-label="Graduate Teaching Assistant steps, University of Auckland">
+          {STEPS.map((st, i) => (
+            <li key={st.key} className="absolute inset-y-0" style={{ left: `${st.from / 10}%`, width: `${(st.to - st.from) / 10}%` }}>
+              <a
+                href="#uoa"
+                onMouseEnter={() => setActive(st.key)}
+                onMouseLeave={() => setActive(null)}
+                onFocus={() => setActive(st.key)}
+                onBlur={() => setActive(null)}
+                title={st.title}
+                className={cn(
+                  "group flex h-full items-start border-b border-l pl-1.5 transition-colors hover:border-primary",
+                  st.current ? "border-foreground" : "border-border",
+                )}
+              >
+                {i > 0 && <span className="absolute -left-px -top-[2.25rem] h-[2.25rem] border-l border-dashed border-foreground/35" aria-hidden="true" />}
+                <span
+                  className={cn(
+                    "readout overflow-hidden whitespace-nowrap bg-background pr-1.5 pt-0.5 group-hover:text-primary",
+                    st.current ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {st.text}
+                </span>
+                <span className="sr-only">{st.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
 
         <ol className="absolute inset-0" aria-label="Career events">
           {MAJOR.map((e) => (
