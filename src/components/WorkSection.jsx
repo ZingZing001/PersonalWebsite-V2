@@ -49,10 +49,10 @@ const LOG = [
   {
     id: "uoa",
     logo: MARK("uoa"),
-    when: "2024-12 → now",
+    when: "2024-12 → 2026-11",
     role: "Graduate Teaching Assistant",
     org: "University of Auckland · ENGGEN 299",
-    body: "Promoted from Step I (2024) to Step II (2025) and Step III (2026). I run hands-on workshop labs for second-year engineering students: laser cutters, 3D printers, soldering and machine-shop tools, with one-to-one feedback.",
+    body: "Promoted from Step I (2024) to Step II (2025) and Step III (2026). I ran hands-on workshop labs for second-year engineering students: laser cutters, 3D printers, soldering and machine-shop tools, with one-to-one feedback.",
   },
   {
     id: "iking",

@@ -25,19 +25,24 @@ const SPIKE = Object.fromEntries(EVENTS.map((e) => [eventKey(e), pathBetween(e.x
 const MAJOR = EVENTS.filter((e) => !e.minor);
 
 // The GTA role and its promotions, as lane segments from each step to the next.
+const GTA = EVENTS.find((e) => e.id === "uoa" && !e.minor);
 const STEPS = EVENTS.filter((e) => e.id === "uoa").map((e, i, all) => {
   const step = e.minor ? e.short : "I";
   const year = e.minor ? e.date : e.date.slice(0, 4);
   const last = i === all.length - 1;
+  const ongoing = last && !GTA.ended;
   // Step I is the hire itself: its label is the "STEP I" on the hire marker,
   // joined to the lane by a solid line. Later steps name themselves in full.
-  const text = i === 0 ? step : `${i === 1 ? "Teaching assistant · " : ""}Step ${step} · ${year}${last ? " → now" : ""}`;
-  const when = i === 0 ? `hired ${e.date.slice(0, 4)}` : last ? `${year} to now` : year;
+  const ended = last && GTA.ended ? ` · ended ${GTA.ended}` : "";
+  const text = i === 0 ? step : `${i === 1 ? "Teaching assistant · " : ""}Step ${step} · ${year}${ongoing ? " → now" : ended}`;
+  const when = i === 0 ? `hired ${e.date.slice(0, 4)}` : ongoing ? `${year} to now` : last && GTA.ended ? `${year}, ended ${GTA.ended}` : year;
   return {
     key: eventKey(e),
     from: e.x,
-    to: last ? NOW_X : all[i + 1].x,
-    current: last,
+    to: last ? (GTA.end ?? NOW_X) : all[i + 1].x,
+    // Ink marks the step that's still running; a finished role is all muted.
+    current: ongoing,
+    closed: last && Boolean(GTA.ended),
     text,
     hire: i === 0,
     title: `Graduate Teaching Assistant, Step ${step} (${when})`,
@@ -132,6 +137,7 @@ export const EventTrace = () => {
                 className={cn(
                   "group flex h-full items-start border-b border-l pl-1.5 transition-colors hover:border-primary",
                   st.current ? "border-foreground" : "border-border",
+                  st.closed && "border-r", // end cap: the role finished here
                 )}
               >
                 {/* Riser to the trace: solid from the hire marker, dashed from each promotion blip. */}
